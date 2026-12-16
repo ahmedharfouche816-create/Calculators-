@@ -60,15 +60,30 @@ textarea{min-height:120px;resize:vertical}
 .dsel select{flex:1;min-width:0}
 .empty{color:var(--mut);padding:20px 0}
 
-a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h2{font-size:1.1rem}.about p{color:var(--mut)}.rel{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.rel a{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--tx);text-decoration:none}.rel a:hover{border-color:var(--ac)}footer{margin-top:28px;color:var(--mut);font-size:.9rem}footer a{color:var(--ac)}</style>
+a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h2{font-size:1.1rem}.about p{color:var(--mut)}.rel{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.rel a{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--tx);text-decoration:none}.rel a:hover{border-color:var(--ac)}footer{margin-top:28px;color:var(--mut);font-size:.9rem}footer a{color:var(--ac)}.site{margin:0;font-size:.95rem;color:var(--mut)}.site a{color:inherit;text-decoration:none}.page-title{font-size:1.5rem;margin:0 0 14px}.about strong{color:var(--tx)}</style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">تكلفة الرحلة</h1>
   <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
   <section class="about">
-    <h2>عن تكلفة الرحلة</h2>
-    <p>تكلفة الرحلة من قسم «السيارات والسفر»: كم ستكلف رحلتك من الوقود. أدخل القيم التالية: المسافة (كم)، الاستهلاك (لتر/100كم)، سعر اللتر. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب كمية الوقود التي تستهلكها رحلة بمسافة معروفة، وتكلفتها بسعر اللتر الذي تكتبه.</p>
+
+    <h2>طريقة الحساب</h2>
+    <p>كمية الوقود = المسافة بالكيلومتر × الاستهلاك لكل 100 كيلومتر ÷ 100. ثم التكلفة = كمية الوقود × سعر اللتر.</p>
+    <p>إذا كان الاستهلاك معروفًا لديك بالكيلومتر لكل لتر بدلًا من لتر لكل 100 كم، فحوّله أولًا: 100 ÷ (عدد الكيلومترات لكل لتر). سيارة تعطي 12 كم لكل لتر استهلاكها 8.33 لتر لكل 100 كم تقريبًا.</p>
+
+    <h2>مثال محسوب</h2>
+    <p>مسافة 300 كم، واستهلاك 8 لتر لكل 100 كم، وسعر اللتر 15: الوقود 24 لترًا، والتكلفة 360.</p>
+    <p>ولمسافة 450 كم باستهلاك 7.5 لتر لكل 100 كم وسعر 13.5: الوقود 33.75 لترًا، والتكلفة 455.63.</p>
+
+    <h2>أسئلة شائعة</h2>
+    <p><strong>هل تشمل الحاسبة غير الوقود؟</strong> لا، الوقود وحده. الصيانة والإطارات والزيت والرسوم تُحسب على حدة، وهي تختلف كثيرًا من سيارة لأخرى.</p>
+    <p><strong>كيف أحسب رحلة ذهاب وعودة؟</strong> اضرب المسافة في 2 قبل الإدخال، أو أضف مسافة العودة إلى الرقم.</p>
+    <p><strong>أي استهلاك أكتب؟</strong> استهلاك سيارتك في القيادة العادية، لا الرقم المعلن من الشركة، لأن القيادة داخل المدينة تستهلك أكثر من الطريق المفتوح.</p>
+    <p><strong>هل النتيجة تقديرية؟</strong> نعم، لأن الاستهلاك يتغير بالسرعة والحمولة وحالة الطريق. النتيجة مفيدة للمقارنة والتخطيط.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
     <h2>حاسبات أخرى في السيارات والسفر</h2>
     <ul class="rel"><li><a href="fuel-consumption.html">استهلاك الوقود</a></li><li><a href="speed-time.html">زمن الرحلة</a></li></ul>
