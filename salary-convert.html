@@ -60,15 +60,32 @@ textarea{min-height:120px;resize:vertical}
 .dsel select{flex:1;min-width:0}
 .empty{color:var(--mut);padding:20px 0}
 
-a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h2{font-size:1.1rem}.about p{color:var(--mut)}.rel{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.rel a{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--tx);text-decoration:none}.rel a:hover{border-color:var(--ac)}footer{margin-top:28px;color:var(--mut);font-size:.9rem}footer a{color:var(--ac)}</style>
+a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h2{font-size:1.1rem}.about p{color:var(--mut)}.rel{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.rel a{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--tx);text-decoration:none}.rel a:hover{border-color:var(--ac)}footer{margin-top:28px;color:var(--mut);font-size:.9rem}footer a{color:var(--ac)}.site{margin:0;font-size:.95rem;color:var(--mut)}.site a{color:inherit;text-decoration:none}.page-title{font-size:1.5rem;margin:0 0 14px}.about strong{color:var(--tx)}</style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">تحويل الراتب (ساعة/شهر/سنة)</h1>
   <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
   <section class="about">
-    <h2>عن تحويل الراتب (ساعة/شهر/سنة)</h2>
-    <p>تحويل الراتب (ساعة/شهر/سنة) من قسم «الحاسبات المالية»: الراتب بالساعة والأسبوع والشهر والسنة. أدخل القيم التالية: المبلغ الذي تعرفه، المبلغ، ساعات العمل أسبوعياً. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحوّل هذه الحاسبة مبلغًا واحدًا تعرفه إلى أربعة معدلات في وقت واحد: أجر الساعة، والأجر الأسبوعي، والراتب الشهري، والراتب السنوي. تكتب المبلغ وتختار هل هو بالساعة أم شهري أم سنوي، وتكتب عدد ساعات عملك في الأسبوع، فتظهر المعدلات الأربعة معًا.</p>
+    <p>الاستخدام الأكثر شيوعًا هو مقارنة عرضين للعمل: عرض يعلن الراتب شهريًا وآخر يعلنه سنويًا، أو معرفة كم تساوي ساعة عمل إضافية إذا كنت تعرف راتبك الشهري فقط.</p>
+
+    <h2>طريقة الحساب</h2>
+    <p>تبدأ الحاسبة من الراتب السنوي، لأن باقي المعدلات تُشتق منه. إذا أدخلت المبلغ بالساعة: السنوي = أجر الساعة × الساعات الأسبوعية × 52. وإذا أدخلته شهريًا: السنوي = الراتب الشهري × 12. وإذا أدخلته سنويًا: يبقى كما هو.</p>
+    <p>ثم: أجر الساعة = السنوي ÷ (الساعات الأسبوعية × 52)، والأجر الأسبوعي = السنوي ÷ 52، والراتب الشهري = السنوي ÷ 12.</p>
+    <p>عدد الساعات الأسبوعية هو الذي يحدد النتيجة، ولهذا يُكتب في خانة مستقلة. القيمة الافتراضية 40 ساعة، وهي دوام كامل في معظم الأنظمة.</p>
+
+    <h2>مثال محسوب</h2>
+    <p>راتب شهري 15,000 و40 ساعة في الأسبوع: السنوي 180,000، والشهري 15,000، والأسبوعي 3,461.54، وأجر الساعة 86.54. هذه هي الأرقام التي تعرضها الحاسبة بنفسها.</p>
+    <p>وإذا أدخلت 50 بالساعة و40 ساعة أسبوعيًا: السنوي 104,000، والشهري 8,666.67، والأسبوعي 2,000، وأجر الساعة 50.</p>
+
+    <h2>أسئلة شائعة</h2>
+    <p><strong>لماذا يتغير أجر الساعة إذا غيرت الساعات الأسبوعية؟</strong> لأن الحاسبة تفترض أن الراتب الشهري مقابل الساعات التي تكتبها. نفس الراتب موزعًا على 48 ساعة أسبوعيًا يعطي أجر ساعة أقل من توزيعه على 40 ساعة، والمجموع الشهري لا يتغير.</p>
+    <p><strong>هل تحسب الحاسبة أربعة أسابيع في الشهر؟</strong> لا. تعتمد 52 أسبوعًا في السنة مقسومة على 12 شهرًا، أي ما يعادل 4.33 أسبوع في الشهر تقريبًا، ولهذا لا يساوي الراتب الشهري الأجر الأسبوعي × 4.</p>
+    <p><strong>هل يشمل الراتب البدلات؟</strong> الحاسبة تحوّل الرقم الذي تكتبه فقط. اكتب الراتب الأساسي وحده، أو الأساسي مع البدلات إن أردت مقارنة الحزمة كاملة، واذكر أي الرقمين استخدمت.</p>
+    <p><strong>هل تصلح للعمل الحر؟</strong> نعم. اكتب أجر ساعتك وعدد الساعات التي تعملها فعليًا في الأسبوع، وستحصل على تقدير لما يعادله ذلك شهريًا وسنويًا.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
     <h2>حاسبات أخرى في الحاسبات المالية</h2>
     <ul class="rel"><li><a href="discount.html">حاسبة الخصم</a></li><li><a href="loan.html">حاسبة القرض</a></li><li><a href="bill-split.html">تقسيم الفاتورة</a></li><li><a href="vat.html">حاسبة الضريبة (القيمة المضافة)</a></li><li><a href="zakat.html">حاسبة زكاة المال</a></li><li><a href="margin.html">حاسبة هامش الربح</a></li><li><a href="compound.html">الفائدة المركبة والادخار</a></li><li><a href="savings-goal.html">هدف الادخار</a></li></ul>

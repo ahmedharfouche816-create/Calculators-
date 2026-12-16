@@ -60,15 +60,31 @@ textarea{min-height:120px;resize:vertical}
 .dsel select{flex:1;min-width:0}
 .empty{color:var(--mut);padding:20px 0}
 
-a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h2{font-size:1.1rem}.about p{color:var(--mut)}.rel{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.rel a{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--tx);text-decoration:none}.rel a:hover{border-color:var(--ac)}footer{margin-top:28px;color:var(--mut);font-size:.9rem}footer a{color:var(--ac)}</style>
+a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h2{font-size:1.1rem}.about p{color:var(--mut)}.rel{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.rel a{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--tx);text-decoration:none}.rel a:hover{border-color:var(--ac)}footer{margin-top:28px;color:var(--mut);font-size:.9rem}footer a{color:var(--ac)}.site{margin:0;font-size:.95rem;color:var(--mut)}.site a{color:inherit;text-decoration:none}.page-title{font-size:1.5rem;margin:0 0 14px}.about strong{color:var(--tx)}</style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">مكافأة نهاية الخدمة</h1>
   <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
   <section class="about">
-    <h2>عن مكافأة نهاية الخدمة</h2>
-    <p>مكافأة نهاية الخدمة من قسم «الحاسبات المالية»: تقدير حسب نظام العمل السعودي (نصف شهر لأول 5 سنوات ثم شهر). أدخل القيم التالية: سنوات الخدمة، آخر أجر شهري. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تقدّر الحاسبة مكافأة نهاية الخدمة من رقمين: عدد سنوات الخدمة، وآخر أجر شهري. وتستخدم المعادلة الشائعة في نظام العمل السعودي كما هو مذكور في وصف الحاسبة: نصف شهر عن كل سنة من السنوات الخمس الأولى، وشهر كامل عن كل سنة بعدها.</p>
+
+    <h2>طريقة الحساب</h2>
+    <p>إذا كانت سنوات الخدمة خمسًا أو أقل: المكافأة = (آخر أجر ÷ 2) × عدد السنوات.</p>
+    <p>وإذا زادت على خمس: المكافأة = (آخر أجر ÷ 2 × 5) + آخر أجر × (عدد السنوات − 5). أي أن الخمس سنوات الأولى تُحسب بنصف شهر لكل سنة، وما بعدها بشهر لكل سنة.</p>
+    <p>السنوات الجزئية تُكتب ككسر عشري: سبع سنوات ونصف تُكتب 7.5.</p>
+
+    <h2>مثال محسوب</h2>
+    <p>سبع سنوات خدمة بآخر أجر شهري 6,000: الخمس الأولى = 3,000 × 5 = 15,000، والسنون الستة والسابعة = 6,000 × 2 = 12,000، فالمكافأة التقديرية 27,000.</p>
+    <p>وخمس سنوات بالضبط بنفس الأجر: 3,000 × 5 = 15,000، دون احتساب أي شهر كامل.</p>
+
+    <h2>أسئلة شائعة</h2>
+    <p><strong>هل هذا هو المبلغ النهائي الذي سأقبضه؟</strong> لا. الحاسبة تطبق معادلة المكافأة كاملة. المبلغ الفعلي يعتمد على سبب انتهاء علاقة العمل، فقد يكون أقل من هذا التقدير، كما تعتمد بعض التفاصيل على نظام العمل ولائحته وعلى طريقة احتساب الأجر. اعتبر الناتج تقديرًا أوليًا وليس تسوية نهائية.</p>
+    <p><strong>أي أجر أكتب؟</strong> اكتب آخر أجر شهري كما تحتسبه جهة العمل. إذا كان هناك بدلات تدخل في احتساب المكافأة عندكم، أضفها إلى الرقم قبل الحساب.</p>
+    <p><strong>هل تحسب الحاسبة الأشهر؟</strong> لا، تأخذ سنوات فقط. اكتب 3.25 لثلاث سنوات وثلاثة أشهر، أو 0.5 لستة أشهر.</p>
+    <p><strong>هل تنطبق على أي بلد؟</strong> المعادلة كما هي مبنية على النظام السعودي. الأنظمة الأخرى لها معادلات ومدد مختلفة، فلا تستخدم الناتج خارج نطاق هذا النظام.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
     <h2>حاسبات أخرى في الحاسبات المالية</h2>
     <ul class="rel"><li><a href="discount.html">حاسبة الخصم</a></li><li><a href="loan.html">حاسبة القرض</a></li><li><a href="bill-split.html">تقسيم الفاتورة</a></li><li><a href="vat.html">حاسبة الضريبة (القيمة المضافة)</a></li><li><a href="zakat.html">حاسبة زكاة المال</a></li><li><a href="margin.html">حاسبة هامش الربح</a></li><li><a href="compound.html">الفائدة المركبة والادخار</a></li><li><a href="savings-goal.html">هدف الادخار</a></li></ul>
