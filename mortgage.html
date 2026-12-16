@@ -60,15 +60,30 @@ textarea{min-height:120px;resize:vertical}
 .dsel select{flex:1;min-width:0}
 .empty{color:var(--mut);padding:20px 0}
 
-a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h2{font-size:1.1rem}.about p{color:var(--mut)}.rel{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.rel a{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--tx);text-decoration:none}.rel a:hover{border-color:var(--ac)}footer{margin-top:28px;color:var(--mut);font-size:.9rem}footer a{color:var(--ac)}</style>
+a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h2{font-size:1.1rem}.about p{color:var(--mut)}.rel{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.rel a{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--tx);text-decoration:none}.rel a:hover{border-color:var(--ac)}footer{margin-top:28px;color:var(--mut);font-size:.9rem}footer a{color:var(--ac)}.site{margin:0;font-size:.95rem;color:var(--mut)}.site a{color:inherit;text-decoration:none}.page-title{font-size:1.5rem;margin:0 0 14px}.about strong{color:var(--tx)}</style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة الرهن العقاري</h1>
   <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
   <section class="about">
-    <h2>عن حاسبة الرهن العقاري</h2>
-    <p>حاسبة الرهن العقاري من قسم «الحاسبات المالية»: القسط الشهري لتمويل عقار. أدخل القيم التالية: سعر العقار، الدفعة الأولى %، الفائدة السنوية %، المدة (سنوات). تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب القسط الشهري لتمويل عقار من أربعة أرقام: سعر العقار، ونسبة الدفعة الأولى، والفائدة السنوية، ومدة التمويل. وتعرض مع القسط مبلغ التمويل وإجمالي ما ستدفعه وإجمالي الفوائد.</p>
+
+    <h2>طريقة الحساب</h2>
+    <p>مبلغ التمويل = سعر العقار − الدفعة الأولى. ثم يُحسب القسط بمعادلة الأقساط الثابتة: مبلغ التمويل × الفائدة الشهرية ÷ (1 − (1 + الفائدة الشهرية) بالأس سالب عدد الأشهر). والفائدة الشهرية هي السنوية مقسومة على 1200، وعدد الأشهر هو المدة بالسنوات × 12.</p>
+    <p>إذا كانت الفائدة صفرًا، تصبح المعادلة قسمة بسيطة: مبلغ التمويل ÷ عدد الأشهر.</p>
+
+    <h2>مثال محسوب</h2>
+    <p>عقار بمليون، ودفعة أولى 20%، وفائدة 10% سنويًا، ومدة 20 سنة: مبلغ التمويل 800,000، والقسط الشهري 7,720.17، وإجمالي المدفوع 1,852,841.56، منها 1,052,841.56 فوائد.</p>
+    <p>لاحظ أن الفوائد وحدها تتجاوز مبلغ التمويل، لأن المدة طويلة والفائدة مرتفعة. تغيير المدة أو الدفعة الأولى يوضح الفرق بسرعة.</p>
+
+    <h2>أسئلة شائعة</h2>
+    <p><strong>هل القسط ثابت طوال المدة؟</strong> نعم في هذه المعادلة، القسط متساوٍ كل شهر، ويتغير توزيعه بين فائدة وأصل: الفائدة تنقص والأصل يزيد مع الوقت.</p>
+    <p><strong>هل تشمل الحاسبة التأمين والرسوم؟</strong> لا، القسط هنا للتمويل وحده. أضف التأمين والرسوم الإدارية إن كانت جهة التمويل تحسبها شهريًا.</p>
+    <p><strong>هل يمكن إدخال فائدة صفر؟</strong> نعم، وتصبح النتيجة مبلغ التمويل مقسومًا على عدد الأشهر بلا فوائد.</p>
+    <p><strong>لماذا يختلف الرقم عن عرض البنك؟</strong> لأن البنوك تضيف رسومًا وتأمينًا وقد تستخدم طريقة حساب مختلفة، وقد تكون الفائدة ثابتة لا متناقصة. اعتبر الناتج مقارنة أولية.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
     <h2>حاسبات أخرى في الحاسبات المالية</h2>
     <ul class="rel"><li><a href="discount.html">حاسبة الخصم</a></li><li><a href="loan.html">حاسبة القرض</a></li><li><a href="bill-split.html">تقسيم الفاتورة</a></li><li><a href="vat.html">حاسبة الضريبة (القيمة المضافة)</a></li><li><a href="zakat.html">حاسبة زكاة المال</a></li><li><a href="margin.html">حاسبة هامش الربح</a></li><li><a href="compound.html">الفائدة المركبة والادخار</a></li><li><a href="savings-goal.html">هدف الادخار</a></li></ul>
