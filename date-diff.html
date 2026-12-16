@@ -60,15 +60,29 @@ textarea{min-height:120px;resize:vertical}
 .dsel select{flex:1;min-width:0}
 .empty{color:var(--mut);padding:20px 0}
 
-a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h2{font-size:1.1rem}.about p{color:var(--mut)}.rel{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.rel a{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--tx);text-decoration:none}.rel a:hover{border-color:var(--ac)}footer{margin-top:28px;color:var(--mut);font-size:.9rem}footer a{color:var(--ac)}</style>
+a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h2{font-size:1.1rem}.about p{color:var(--mut)}.rel{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.rel a{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--tx);text-decoration:none}.rel a:hover{border-color:var(--ac)}footer{margin-top:28px;color:var(--mut);font-size:.9rem}footer a{color:var(--ac)}.site{margin:0;font-size:.95rem;color:var(--mut)}.site a{color:inherit;text-decoration:none}.page-title{font-size:1.5rem;margin:0 0 14px}.about strong{color:var(--tx)}</style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">الفرق بين تاريخين</h1>
   <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
   <section class="about">
-    <h2>عن الفرق بين تاريخين</h2>
-    <p>الفرق بين تاريخين من قسم «التاريخ والوقت»: عدد الأيام والأسابيع بين تاريخين. أدخل القيم التالية: من، إلى. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تعطي الفرق بين تاريخين بثلاث صيغ: عدد الأيام، ثم عدد الأسابيع والأيام، ثم تقدير بالأشهر.</p>
+
+    <h2>طريقة الحساب</h2>
+    <p>تحسب الحاسبة عدد الأيام بين التاريخين، وتأخذ القيمة المطلقة للفرق، فالناتج نفسه سواء أدخلت التاريخ الأقدم أولًا أو الأحدث. ثم تقسم الأيام على 7 لتعطي الأسابيع، والباقي أيامًا. وتقسم الأيام على 30.44 لتقريب الفرق بالأشهر.</p>
+    <p>العدد 30.44 هو متوسط طول الشهر في السنة الميلادية، ولهذا يكون تقدير الأشهر تقريبيًا دائمًا.</p>
+
+    <h2>مثال محسوب</h2>
+    <p>من 1 يناير 2026 إلى 1 أبريل 2026: 90 يومًا، أي 12 أسبوعًا و6 أيام، وتقريبًا 3.0 أشهر. الأيام محسوبة من التقويم نفسه، فتظهر أثر السنوات الكبيسة تلقائيًا.</p>
+
+    <h2>أسئلة شائعة</h2>
+    <p><strong>هل يُحسب اليوم الأخير في الفرق؟</strong> لا. الناتج هو المسافة بين التاريخين، فمن يوم إلى اليوم التالي تكون النتيجة يومًا واحدًا. إن كنت تريد عد الأيام شاملًا الطرفين، أضف يومًا واحدًا.</p>
+    <p><strong>هل تؤثر السنوات الكبيسة؟</strong> تؤثر تلقائيًا لأن الحساب يعتمد على التقويم الفعلي لا على تقدير 365 يومًا.</p>
+    <p><strong>لماذا تقدير الأشهر ليس عددًا صحيحًا؟</strong> لأن الشهور تتراوح بين 28 و31 يومًا، ولا يوجد عدد ثابت تقسم عليه. الرقم المعروض للتقدير السريع فقط.</p>
+    <p><strong>هل يصلح لحساب مدة عقد أو إجازة؟</strong> نعم، إن كانت المدة تُحسب بعدد الأيام. أما إذا كانت تُحسب بالشهور أو السنوات، فالحساب يختلف عند نهاية الشهر.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
     <h2>حاسبات أخرى في التاريخ والوقت</h2>
     <ul class="rel"><li><a href="age.html">حاسبة العمر</a></li><li><a href="hijri.html">التاريخ الهجري</a></li><li><a href="countdown.html">عدّاد تنازلي</a></li><li><a href="add-days.html">إضافة أيام لتاريخ</a></li><li><a href="time-diff.html">المدة بين وقتين</a></li><li><a href="day-of-week.html">يوم الأسبوع لأي تاريخ</a></li></ul>
