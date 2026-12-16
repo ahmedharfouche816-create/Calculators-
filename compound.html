@@ -60,15 +60,31 @@ textarea{min-height:120px;resize:vertical}
 .dsel select{flex:1;min-width:0}
 .empty{color:var(--mut);padding:20px 0}
 
-a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h2{font-size:1.1rem}.about p{color:var(--mut)}.rel{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.rel a{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--tx);text-decoration:none}.rel a:hover{border-color:var(--ac)}footer{margin-top:28px;color:var(--mut);font-size:.9rem}footer a{color:var(--ac)}</style>
+a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h2{font-size:1.1rem}.about p{color:var(--mut)}.rel{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.rel a{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--tx);text-decoration:none}.rel a:hover{border-color:var(--ac)}footer{margin-top:28px;color:var(--mut);font-size:.9rem}footer a{color:var(--ac)}.site{margin:0;font-size:.95rem;color:var(--mut)}.site a{color:inherit;text-decoration:none}.page-title{font-size:1.5rem;margin:0 0 14px}.about strong{color:var(--tx)}</style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">الفائدة المركبة والادخار</h1>
   <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
   <section class="about">
-    <h2>عن الفائدة المركبة والادخار</h2>
-    <p>الفائدة المركبة والادخار من قسم «الحاسبات المالية»: نمو مبلغ مع إيداع شهري اختياري. أدخل القيم التالية: المبلغ الأولي، إيداع شهري، العائد السنوي %، المدة (سنوات). تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تعطي الرصيد النهائي بعد سنوات من الادخار بعائد مركب، مع إمكانية إضافة مبلغ شهري ثابت. وتعرض كذلك إجمالي ما أودعته والأرباح وحدها.</p>
+    <p>الفرق بين الرصيد النهائي وإجمالي ما أودعته هو ما جنّته الفائدة، وهو الرقم الذي يوضح قيمة الوقت في الادخار.</p>
+
+    <h2>طريقة الحساب</h2>
+    <p>تُقسَّم السنة إلى 12 شهرًا، ويُطبَّق العائد الشهري على الرصيد القائم كل شهر، ثم يُضاف الإيداع الشهري بعده. أي أن أرباح الشهر تدخل في حساب فائدة الشهر التالي، وهذا هو معنى الفائدة المركبة.</p>
+    <p>العائد السنوي يُقسم على 12 لتوزيعه شهريًا، والمدة تُحوَّل إلى عدد أشهر.</p>
+
+    <h2>مثال محسوب</h2>
+    <p>إيداع شهري 1,000 بلا مبلغ أولي، بعائد 12% سنويًا، لمدة سنة: الرصيد 12,682.5، وأودعت 12,000، فالأرباح 682.5.</p>
+    <p>وبمبلغ أولي 50,000 وإيداع شهري 2,000 وعائد 8% لمدة 10 سنوات: الرصيد 476,874.08، وإجمالي ما أودعته 290,000، والأرباح 186,874.08.</p>
+
+    <h2>أسئلة شائعة</h2>
+    <p><strong>هل العائد شهري أم سنوي؟</strong> تكتبه سنويًا، والحاسبة توزعه على 12 شهرًا وتُركّبه شهريًا. إذا كان العائد الذي تعرفه مركبًا بطريقة أخرى، فالنتيجة ستكون تقديرية.</p>
+    <p><strong>هل الإيداع في بداية الشهر أم نهايته؟</strong> الحاسبة تضيف الإيداع بعد احتساب فائدة الشهر، أي في نهايته. الإيداع في بداية الشهر يعطي رصيدًا أعلى قليلًا.</p>
+    <p><strong>هل تشمل الضرائب والرسوم؟</strong> لا، الناتج قبل أي ضريبة أو رسم إدارة.</p>
+    <p><strong>لماذا الرقم النهائي أكبر بكثير من المبلغ الذي أودعته؟</strong> لأن الفائدة تُحتسب على الرصيد الذي يشمل أرباح السنوات السابقة. هذا أثر التركيب، ويظهر أكثر كلما طالت المدة.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
     <h2>حاسبات أخرى في الحاسبات المالية</h2>
     <ul class="rel"><li><a href="discount.html">حاسبة الخصم</a></li><li><a href="loan.html">حاسبة القرض</a></li><li><a href="bill-split.html">تقسيم الفاتورة</a></li><li><a href="vat.html">حاسبة الضريبة (القيمة المضافة)</a></li><li><a href="zakat.html">حاسبة زكاة المال</a></li><li><a href="margin.html">حاسبة هامش الربح</a></li><li><a href="savings-goal.html">هدف الادخار</a></li><li><a href="flat-installment.html">التقسيط بفائدة ثابتة</a></li></ul>
