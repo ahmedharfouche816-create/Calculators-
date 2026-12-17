@@ -25,7 +25,7 @@ const SECTIONS = [
     inputs:[{id:'t',label:'إجمالي الفاتورة',type:'number'},{id:'n',label:'عدد الأشخاص',type:'number',value:2},{id:'p',label:'البقشيش %',type:'number',value:0}],
     run:v=>{const t=+v.t*(1+(+v.p||0)/100),n=+v.n;if(!t||!n)return '';return `الإجمالي: ${t.toFixed(2)}\nنصيب كل شخص: ${(t/n).toFixed(2)}`;} },
   { id:'vat', name:'حاسبة الضريبة (القيمة المضافة)', desc:'إضافة الضريبة أو استخراجها من مبلغ شامل',
-    inputs:[{id:'a',label:'المبلغ',type:'number'},{id:'r',label:'نسبة الضريبة %',type:'number',value:15},{id:'m',label:'العملية',type:'select',options:[['add','إضافة الضريبة للمبلغ'],['ext','استخراج الضريبة من مبلغ شامل']]}],
+    inputs:[{id:'a',label:'المبلغ',type:'number'},{id:'r',label:'نسبة الضريبة %',type:'number',value:14},{id:'m',label:'العملية',type:'select',options:[['add','إضافة الضريبة للمبلغ'],['ext','استخراج الضريبة من مبلغ شامل']]}],
     run:v=>{if(v.a==='')return '';const a=+v.a,r=+v.r/100;if(v.m==='add')return `الضريبة: ${fmt(a*r)}\nالإجمالي: ${fmt(a*(1+r))}`;
       const b=a/(1+r);return `المبلغ قبل الضريبة: ${fmt(b)}\nالضريبة: ${fmt(a-b)}`;} },
   { id:'zakat', name:'حاسبة زكاة المال', desc:'تحقق من بلوغ النصاب واحسب 2.5%',
