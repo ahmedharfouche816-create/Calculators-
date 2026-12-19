@@ -64,18 +64,47 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة الطول الموجي والتردد</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="f">التردد (هرتز)</label>
+    <input id="f" type="number" step="any" inputmode="decimal">
+    <label for="c">الوسط</label>
+    <select id="c"><option value="299792458">ضوء/موجات كهرومغناطيسية</option><option value="343">صوت في الهواء</option></select>
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن الطول الموجي والتردد</h2>
-    <p>الطول الموجي والتردد من قسم «العلوم والهندسة»: λ = السرعة ÷ التردد. أدخل القيم التالية: التردد (هرتز)، الوسط. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب الطول الموجي من التردد، إما لموجات صوتية في الهواء أو لموجات كهرومغناطيسية، من العلاقة بين السرعة والتردد.</p>
+    <p>تستخدمها في الصوت والموسيقى لمعرفة طول الموجة، وفي الإلكترونيات والاتصالات لتصميم الهوائيات، وفي الفيزياء عموماً.</p>
+    <h2>طريقة الحساب</h2>
+    <p>الطول الموجي = سرعة الموجة ÷ التردد. سرعة الصوت في الهواء حوالي 343 متراً في الثانية، وسرعة الضوء 299,792,458 متراً في الثانية.</p>
+    <h2>مثال محسوب</h2>
+    <p>نغمة ترددها 440 هرتز في الهواء: الطول الموجي 343 ÷ 440 = 0.7795 متر، أي حوالي 78 سنتيمتراً. نفس التردد كموجة كهرومغناطيسية يعطي طولاً يقارب 681 كيلومتراً، لأن سرعة الضوء أكبر بمئات الآلاف من المرات.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>لماذا يختلف طول الموجة مع الوسط؟</strong> لأن سرعة الموجة تتغير بحسب الوسط، والتردد يبقى ثابتاً. في الماء يسير الصوت أسرع فتصبح الموجة أطول.</p>
+    <p><strong>هل تتأثر سرعة الصوت بالحرارة؟</strong> نعم، تزيد مع ارتفاع الحرارة. الرقم 343 يخص الهواء عند حوالي 20 درجة.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في العلوم والهندسة</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="ohm.html">قانون أوم</a></li><li><a href="area-shapes.html">مساحة الأشكال</a></li><li><a href="pythagoras.html">نظرية فيثاغورس</a></li><li><a href="wet-bulb.html">درجة حرارة البصيلة الرطبة</a></li><li><a href="power-weight.html">نسبة القدرة إلى الوزن</a></li><li><a href="reynolds.html">رقم رينولدز</a></li><li><a href="dilution.html">التخفيف C₁V₁ = C₂V₂</a></li><li><a href="molarity.html">التركيز المولي</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='wavelength'));</script>
+<script>
+var TOOL={inputs:["f","c"],run:v=>ok(v.f)&&+v.f?`λ = ${(v.c/v.f).toExponential(4)} متر`:''};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

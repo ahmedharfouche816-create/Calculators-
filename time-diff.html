@@ -64,18 +64,47 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة المدة بين وقتين</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="a">من الساعة</label>
+    <input id="a" type="time">
+    <label for="b">إلى الساعة</label>
+    <input id="b" type="time">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن المدة بين وقتين</h2>
-    <p>المدة بين وقتين من قسم «التاريخ والوقت»: مثل ساعات العمل بين بداية ونهاية. أدخل القيم التالية: من الساعة، إلى الساعة. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب الفرق بين وقت بداية ووقت نهاية، بالساعات والدقائق، وتظهره أيضاً كساعة عشرية. مفيدة لحساب ساعات العمل أو مدة وردية أو طول رحلة.</p>
+    <p>تستخدمها لتعبئة كشف ساعات عمل، أو لمعرفة مدة اجتماع أو تمرين، أو لطرح وقتين بشكل سريع ودقيق.</p>
+    <h2>طريقة الحساب</h2>
+    <p>يُحوّل كل وقت إلى دقائق من منتصف الليل ثم يُطرح. وإن كانت النتيجة سالبة تُضاف 1,440 دقيقة، أي أن الحاسبة تفترض أن النهاية في اليوم التالي، وهي الحالة الشائعة في الورديات الليلية.</p>
+    <h2>مثال محسوب</h2>
+    <p>من 09:00 إلى 17:30: 8 ساعات و30 دقيقة، أي 8.5 ساعة عشرية. ومن 22:00 إلى 06:00 تعطي 8 ساعات لأن الحاسبة تعتبر النهاية في اليوم التالي.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>لماذا تظهر الساعات العشرية؟</strong> لأن أنظمة الرواتب تحسب الساعات كأرقام عشرية. 8 ساعات و30 دقيقة تعني 8.5 في كشف الأجر.</p>
+    <p><strong>هل تحسب فترات الراحة؟</strong> لا. اطرح وقت الراحة من النتيجة أو احسبها كفترة منفصلة.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في التاريخ والوقت</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="age.html">حاسبة العمر</a></li><li><a href="date-diff.html">الفرق بين تاريخين</a></li><li><a href="hijri.html">التاريخ الهجري</a></li><li><a href="countdown.html">عدّاد تنازلي</a></li><li><a href="add-days.html">إضافة أيام لتاريخ</a></li><li><a href="day-of-week.html">يوم الأسبوع لأي تاريخ</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='time-diff'));</script>
+<script>
+var TOOL={inputs:["a","b"],run:v=>{if(!v.a||!v.b)return '';const t=s=>s.split(':').reduce((x,y)=>x*60+ +y,0);let d=t(v.b)-t(v.a);if(d<0)d+=1440;return `${Math.floor(d/60)} ساعة و ${d%60} دقيقة\n(${fmt(d/60,2)} ساعة)`;}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

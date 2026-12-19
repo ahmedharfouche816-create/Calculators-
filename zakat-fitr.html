@@ -64,18 +64,49 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة زكاة الفطر</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="n">عدد الأشخاص</label>
+    <input id="n" type="number" step="any" inputmode="decimal">
+    <label for="k">كجم للشخص</label>
+    <input id="k" type="number" step="any" inputmode="decimal" value="3">
+    <label for="p">سعر الكيلو من الطعام (اختياري)</label>
+    <input id="p" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن زكاة الفطر</h2>
-    <p>زكاة الفطر من قسم «الحاسبات الشرعية»: مقدارها للعائلة (الصاع حوالي 3 كجم). أدخل القيم التالية: عدد الأشخاص، كجم للشخص، سعر الكيلو من الطعام (اختياري). تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب مقدار زكاة الفطر للأسرة بالكيلوغرامات، وقيمتها نقداً إن أدخلت سعر كيلو الطعام.</p>
+    <p>تستخدمها في نهاية رمضان لتحديد ما يجب إخراجه عن كل فرد في الأسرة، سواء أخرجت طعاماً أو قيمته نقداً.</p>
+    <h2>طريقة الحساب</h2>
+    <p>المقدار = عدد الأشخاص × الكيلوغرامات للشخص. والصاع الواحد حوالي 3 كيلوغرامات من غالب طعام البلد، وهو المقدار المعتاد عن الفرد.</p>
+    <h2>مثال محسوب</h2>
+    <p>أسرة من 5 أفراد بـ 3 كيلوغرامات للفرد: 15 كيلوغراماً. وإن كان سعر الكيلو 40 فالقيمة 600. لو أخرجت أرزاً أو دقيقاً بدل النقد فالمقدار نفسه بالكيلوغرام.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>هل يجوز إخراجها نقداً؟</strong> مسألة خلافية بين أهل العلم، والكثيرون يجيزونها، وآخرون يرون الطعام أفضل. اتبع من تثق بعلمه أو جهة الفتوى في بلدك.</p>
+    <p><strong>ما وقت إخراجها؟</strong> من آخر رمضان إلى قبل صلاة العيد، ويجوز تقديمها بيوم أو يومين. وتُخرج عن كل من تلزمك نفقته.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في الحاسبات الشرعية</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="zakat-gold.html">زكاة الذهب</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='zakat-fitr'));</script>
+<script>
+var TOOL={inputs:["n","k","p"],run:v=>{const n=+v.n,k=+v.k;if(!n||!k)return '';return `الإجمالي: ${fmt(n*k)} كجم`+(+v.p?`\nقيمته: ${fmt(n*k*+v.p)}`:'');}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

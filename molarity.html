@@ -64,18 +64,49 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة التركيز المولي</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="m">الكتلة (غرام)</label>
+    <input id="m" type="number" step="any" inputmode="decimal">
+    <label for="M">الكتلة المولية (غ/مول)</label>
+    <input id="M" type="number" step="any" inputmode="decimal">
+    <label for="v">الحجم (لتر)</label>
+    <input id="v" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن التركيز المولي</h2>
-    <p>التركيز المولي من قسم «العلوم والهندسة»: المولارية من الكتلة والكتلة المولية. أدخل القيم التالية: الكتلة (غرام)، الكتلة المولية (غ/مول)، الحجم (لتر). تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب عدد المولات والتركيز المولي من كتلة المادة وكتلتها المولية وحجم المحلول.</p>
+    <p>تستخدمها في معمل الكيمياء عند تحضير محلول بتركيز معروف، أو عند تحويل كتلة مادة إلى مولات، أو للتحقق من تركيز محلول جاهز.</p>
+    <h2>طريقة الحساب</h2>
+    <p>عدد المولات = الكتلة ÷ الكتلة المولية. والتركيز المولي = عدد المولات ÷ الحجم باللتر. الكتلة المولية لكل مادة تُؤخذ من الجدول الدوري أو من علبة المادة.</p>
+    <h2>مثال محسوب</h2>
+    <p>5.85 غرام من ملح الطعام وكتلته المولية 58.44 غراماً لكل مول، في لتر ماء: عدد المولات 0.1001، والتركيز 0.1001 مول لكل لتر، أي محلول 0.1 مولار تقريباً.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>ما الفرق بين المولارية والمولالية؟</strong> المولارية تعتمد على حجم المحلول، والمولالية على كتلة المذيب. المولارية أشيع في المعامل لكنها تتغير قليلاً مع الحرارة.</p>
+    <p><strong>من أين آخذ الكتلة المولية؟</strong> بجمع الكتل الذرية لعناصر الصيغة الكيميائية من الجدول الدوري، أو من ملصق العلبة.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في العلوم والهندسة</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="ohm.html">قانون أوم</a></li><li><a href="area-shapes.html">مساحة الأشكال</a></li><li><a href="pythagoras.html">نظرية فيثاغورس</a></li><li><a href="wet-bulb.html">درجة حرارة البصيلة الرطبة</a></li><li><a href="power-weight.html">نسبة القدرة إلى الوزن</a></li><li><a href="wavelength.html">الطول الموجي والتردد</a></li><li><a href="reynolds.html">رقم رينولدز</a></li><li><a href="dilution.html">التخفيف C₁V₁ = C₂V₂</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='molarity'));</script>
+<script>
+var TOOL={inputs:["m","M","v"],run:v=>ok(v.m,v.M,v.v)&&+v.M&&+v.v?`المولات: ${fmt(v.m/v.M,5)} مول\nالتركيز: ${fmt(v.m/v.M/v.v,5)} مول/لتر`:''};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

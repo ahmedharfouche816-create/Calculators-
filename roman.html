@@ -64,18 +64,47 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">محوّل الأرقام الرومانية</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="t">رقم أو رقم روماني</label>
+    <input id="t" type="text">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن الأرقام الرومانية</h2>
-    <p>الأرقام الرومانية من قسم «حاسبات الرياضيات»: حوّل رقماً إلى رومانية أو العكس. أدخل القيم التالية: رقم أو رقم روماني. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحوّل رقماً عربياً إلى أرقام رومانية أو العكس، من 1 إلى 3999، وهي الحدود التي تستخدمها الرومانية الكلاسيكية.</p>
+    <p>تستخدمها لقراءة تواريخ على مبانٍ أو ساعات أو أفلام، أو لكتابة رقم في تصميم أو شهادة، أو في دروس التاريخ.</p>
+    <h2>طريقة الحساب</h2>
+    <p>الرموز هي I وV وX وL وC وD وM بقيم 1 و5 و10 و50 و100 و500 و1000. تُكتب القيم من الأكبر للأصغر وتُجمع، وإذا جاء رمز أصغر قبل أكبر يُطرح، مثل IV أي 4.</p>
+    <h2>مثال محسوب</h2>
+    <p>1987 = MCMLXXXVII: M للألف، ثم CM للتسعمئة، ثم LXXX للثمانين، ثم VII للسبعة. ورقم 4 يكتب IV لا IIII، و9 يكتب IX لا VIIII.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>لماذا لا يوجد صفر في الأرقام الرومانية؟</strong> لأن النظام لم يكن يعرف الصفر كرمز، وهو من أسباب صعوبة الحساب به واستبداله بالأرقام العربية.</p>
+    <p><strong>هل يمكن كتابة 4000؟</strong> ليس بالطريقة القياسية، لأنها تحتاج خطاً فوق M. الحاسبة تعمل حتى 3999.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في حاسبات الرياضيات</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="calculator.html">الآلة الحاسبة العادية</a></li><li><a href="percent.html">حاسبة النسبة المئوية</a></li><li><a href="stats.html">الإحصاء (المتوسط والوسيط)</a></li><li><a href="gcd-lcm.html">القاسم المشترك والمضاعف</a></li><li><a href="base-convert.html">تحويل الأنظمة العددية</a></li><li><a href="prime.html">الأعداد الأولية والعوامل</a></li><li><a href="quadratic.html">حل المعادلة التربيعية</a></li><li><a href="basic-calc.html">حاسبة بالكتابة (تعبير حسابي)</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='roman'));</script>
+<script>
+var TOOL={inputs:["t"],run:v=>{const t=v.t.trim().toUpperCase(),M=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];if(!t)return '';
+      if(/^\d+$/.test(t)){let n=+t;if(n<1||n>3999)throw new Error('من 1 إلى 3999');let r='';M.forEach(([x,y])=>{while(n>=x){r+=y;n-=x;}});return r;}
+      if(!/^[MDCLXVI]+$/.test(t))throw new Error('إدخال غير صالح');let r=0,i=0;M.forEach(([x,y])=>{while(t.startsWith(y,i)){r+=x;i+=y.length;}});if(i!==t.length)throw new Error('رقم روماني غير صالح');return String(r);}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

@@ -64,18 +64,50 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة حل المعادلة التربيعية</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="a">a</label>
+    <input id="a" type="number" step="any" inputmode="decimal">
+    <label for="b">b</label>
+    <input id="b" type="number" step="any" inputmode="decimal">
+    <label for="c">c</label>
+    <input id="c" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن حل المعادلة التربيعية</h2>
-    <p>حل المعادلة التربيعية من قسم «حاسبات الرياضيات»: ax² + bx + c = 0. أدخل القيم التالية: a، b، c. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحل معادلة من الدرجة الثانية على الصورة ax² + bx + c = 0، وتعطي المميز والجذور إن وُجدت. المعادلة التربيعية تظهر في الفيزياء والهندسة والاقتصاد.</p>
+    <p>تستخدمها في الواجبات والامتحانات، أو عند إيجاد زمن أو مسافة أو سعر من علاقة تربيعية، أو للتحقق من حلك قبل تسليمه.</p>
+    <h2>طريقة الحساب</h2>
+    <p>المميز = b² − 4ac. فإن كان موجباً فللمعادلة جذران حقيقيان: x = (−b ± الجذر التربيعي للمميز) ÷ 2a. وإن كان صفراً فجذر واحد مكرر، وإن كان سالباً فلا جذور حقيقية.</p>
+    <h2>مثال محسوب</h2>
+    <p>المعادلة x² − 5x + 6 = 0: المميز 25 − 24 = 1، والجذور 3 و2. لاحظ أن 3² − 5×3 + 6 = 0، وكذلك 2، فالتحقق ممكن بالتعويض.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>ماذا يعني المميز السالب؟</strong> أن المعادلة لا تقطع محور السينات، وجذورها أعداد مركبة. في المسائل الواقعية غالباً يعني أن الوضع المطلوب غير ممكن.</p>
+    <p><strong>هل يمكن أن يكون a صفراً؟</strong> لا، إن كان a صفراً فالمعادلة خطية لا تربيعية، والحاسبة تنبهك لذلك.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في حاسبات الرياضيات</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="calculator.html">الآلة الحاسبة العادية</a></li><li><a href="percent.html">حاسبة النسبة المئوية</a></li><li><a href="stats.html">الإحصاء (المتوسط والوسيط)</a></li><li><a href="gcd-lcm.html">القاسم المشترك والمضاعف</a></li><li><a href="base-convert.html">تحويل الأنظمة العددية</a></li><li><a href="prime.html">الأعداد الأولية والعوامل</a></li><li><a href="basic-calc.html">حاسبة بالكتابة (تعبير حسابي)</a></li><li><a href="percent-change.html">نسبة التغيّر</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='quadratic'));</script>
+<script>
+var TOOL={inputs:["a","b","c"],run:v=>{const a=+v.a,b=+v.b,c=+v.c;if(v.a===''||v.b===''||v.c==='')return '';if(!a)throw new Error('a لا يساوي صفراً');const d=b*b-4*a*c;
+      if(d<0)return `المميّز = ${fmt(d,4)}\nلا توجد جذور حقيقية`;return `المميّز = ${fmt(d,4)}\nx₁ = ${fmt((-b+Math.sqrt(d))/(2*a),6)}\nx₂ = ${fmt((-b-Math.sqrt(d))/(2*a),6)}`;}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

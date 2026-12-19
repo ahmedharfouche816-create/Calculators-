@@ -64,18 +64,49 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة العمر بالسنوات والأشهر والأيام</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="d">تاريخ الميلاد</label>
+    <input id="d" type="date">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن حاسبة العمر</h2>
-    <p>حاسبة العمر من قسم «التاريخ والوقت»: عمرك بالسنوات والأشهر والأيام. أدخل القيم التالية: تاريخ الميلاد. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب عمرك بالسنوات والأشهر والأيام من تاريخ ميلادك، وتعرض إجمالي عدد الأيام التي عشتها. الحساب تقويمي دقيق، لا يعتمد على قسمة عدد الأيام على 365.</p>
+    <p>تستخدمها في الأوراق التي تطلب العمر بدقة، أو لمعرفة عمر ابنك بالأشهر، أو للجواب على سؤال بسيط: كم يوماً عمري؟</p>
+    <h2>طريقة الحساب</h2>
+    <p>تُطرح السنة والشهر واليوم كل على حدة، وإن كان يوم الميلاد أكبر من يوم اليوم الحالي يُستلف شهر من الشهر السابق بعدد أيامه. النتيجة ثلاث خانات: سنوات وأشهر وأيام، وإجمالي الأيام محسوب مباشرة بين التاريخين.</p>
+    <h2>مثال محسوب</h2>
+    <p>لو كان تاريخ الميلاد 15 مارس 2000 وكان اليوم 19 ديسمبر 2026: العمر 26 سنة و9 أشهر و4 أيام، وإجمالي الأيام 9,775 يوماً. لاحظ أن قسمة الأيام على 365 كانت ستعطي 26.8، وهو رقم يضلل لأن السنوات الكبيسة تُحسب.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>لماذا يختلف عمري يوم عيد ميلادي؟</strong> لأن الحساب ينتقل إلى السنة الجديدة في يوم الميلاد نفسه. في اليوم السابق له يظهر عمرك سنة أقل ويوماً واحداً أكثر.</p>
+    <p><strong>هل تحسب السنوات الكبيسة؟</strong> نعم، الحساب يعتمد على التقويم الفعلي لا على متوسط، فتُحسب 29 فبراير في سنواتها.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في التاريخ والوقت</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="date-diff.html">الفرق بين تاريخين</a></li><li><a href="hijri.html">التاريخ الهجري</a></li><li><a href="countdown.html">عدّاد تنازلي</a></li><li><a href="add-days.html">إضافة أيام لتاريخ</a></li><li><a href="time-diff.html">المدة بين وقتين</a></li><li><a href="day-of-week.html">يوم الأسبوع لأي تاريخ</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='age'));</script>
+<script>
+var TOOL={inputs:["d"],run:v=>{if(!v.d)return '';const b=new Date(v.d),n=new Date();if(b>n)throw new Error('التاريخ في المستقبل');
+      let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();
+      if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate();}
+      if(m<0){y--;m+=12;}
+      return `${y} سنة و ${m} شهر و ${d} يوم\nإجمالي الأيام: ${Math.floor((n-b)/864e5).toLocaleString('en')}`;}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

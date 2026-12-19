@@ -64,18 +64,46 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة العدّاد التنازلي لموعد</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="d">تاريخ الحدث</label>
+    <input id="d" type="date">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن عدّاد تنازلي</h2>
-    <p>عدّاد تنازلي من قسم «التاريخ والوقت»: كم يوماً متبقياً على حدث. أدخل القيم التالية: تاريخ الحدث. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب كم يوماً بقي على تاريخ تحدده، أو كم يوماً مضى منه إن كان في الماضي، مع تفصيل الأسابيع.</p>
+    <p>تستخدمها لعد الأيام على امتحان أو سفر أو مناسبة أو موعد تسليم، أو لمعرفة كم مضى على حدث مهم.</p>
+    <h2>طريقة الحساب</h2>
+    <p>تُطرح التواريخ بعد تصفير الساعة، فيكون الفرق عدداً صحيحاً من الأيام. ثم يُقسم على 7 لاستخراج الأسابيع والباقي أياماً. الحساب يشمل يوم اليوم ولا يشمل يوم الحدث.</p>
+    <h2>مثال محسوب</h2>
+    <p>لو كان اليوم 19 ديسمبر 2026 والحدث في 1 يناير 2027: متبقٍ 13 يوماً، أي أسبوع و6 أيام. ولو كان الحدث في 1 ديسمبر 2026 لظهر أنه مضى 18 يوماً.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>هل يُحسب اليوم الحالي؟</strong> نعم، العد يبدأ من اليوم، فالحدث غداً يعني متبقياً يوماً واحداً.</p>
+    <p><strong>هل يدعم العد بالساعات؟</strong> لا، الحساب بالأيام الكاملة. للفرق بالساعات استخدم حاسبة المدة بين وقتين.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في التاريخ والوقت</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="age.html">حاسبة العمر</a></li><li><a href="date-diff.html">الفرق بين تاريخين</a></li><li><a href="hijri.html">التاريخ الهجري</a></li><li><a href="add-days.html">إضافة أيام لتاريخ</a></li><li><a href="time-diff.html">المدة بين وقتين</a></li><li><a href="day-of-week.html">يوم الأسبوع لأي تاريخ</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='countdown'));</script>
+<script>
+var TOOL={inputs:["d"],run:v=>{if(!v.d)return '';const n=new Date();n.setHours(0,0,0,0);const d=Math.round((new Date(v.d+'T00:00')-n)/864e5);
+      return d>0?`متبقي ${d} يوم (${Math.floor(d/7)} أسبوع و ${d%7} يوم)`:d===0?'الحدث اليوم':`مضى ${-d} يوم`;}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

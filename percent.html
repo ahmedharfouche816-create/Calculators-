@@ -64,18 +64,48 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة النسبة المئوية</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="a">الرقم الأول</label>
+    <input id="a" type="number" step="any" inputmode="decimal">
+    <label for="b">الرقم الثاني</label>
+    <input id="b" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن حاسبة النسبة المئوية</h2>
-    <p>حاسبة النسبة المئوية من قسم «حاسبات الرياضيات»: نسبة من رقم، أو كم تمثل نسبة. أدخل القيم التالية: الرقم الأول، الرقم الثاني. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تعطي جوابين لسؤالين متكررين: كم يساوي رقم كنسبة من رقم آخر، وكم تمثل قيمة معينة من قيمة أكبر. تدخل الرقمين فتحصل على النتيجتين معاً.</p>
+    <p>تستخدمها في الحسابات اليومية: نسبة خصم، نسبة نجاح، نسبة إنجاز، أو معرفة كم تمثل مصروفاتك من راتبك.</p>
+    <h2>طريقة الحساب</h2>
+    <p>نسبة أ من ب = أ × ب ÷ 100، وكم تمثل أ من ب = أ ÷ ب × 100. العملية الأولى تجيب عن سؤال كم، والثانية عن سؤال ما النسبة.</p>
+    <h2>مثال محسوب</h2>
+    <p>25% من 200 = 50. و25 تمثل 12.5% من 200. أما إن أردت معرفة نسبة 60 من 240 فالنتيجة 25%.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>ما الفرق بين النسبة المئوية ونقطة النسبة؟</strong> إن ارتفعت نسبة من 10% إلى 15% فالزيادة 5 نقاط مئوية، وهي زيادة 50% من القيمة الأولى. الخلط بينهما شائع.</p>
+    <p><strong>كيف أحسب النسبة من الإجمالي في جدول؟</strong> استخدم الجزء ÷ الكل × 100. وإن كان الكل مجموع أرقام، احسب المجموع أولاً ثم اقسم عليه.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في حاسبات الرياضيات</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="calculator.html">الآلة الحاسبة العادية</a></li><li><a href="stats.html">الإحصاء (المتوسط والوسيط)</a></li><li><a href="gcd-lcm.html">القاسم المشترك والمضاعف</a></li><li><a href="base-convert.html">تحويل الأنظمة العددية</a></li><li><a href="prime.html">الأعداد الأولية والعوامل</a></li><li><a href="quadratic.html">حل المعادلة التربيعية</a></li><li><a href="basic-calc.html">حاسبة بالكتابة (تعبير حسابي)</a></li><li><a href="percent-change.html">نسبة التغيّر</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='percent'));</script>
+<script>
+var TOOL={inputs:["a","b"],run:v=>{const a=+v.a,b=+v.b;if(v.a===''||v.b==='')return '';
+      return `${a}% من ${b} = ${(a*b/100).toLocaleString('en')}\n${a} تمثل ${b?(a/b*100).toLocaleString('en',{maximumFractionDigits:2}):'—'}% من ${b}`;}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

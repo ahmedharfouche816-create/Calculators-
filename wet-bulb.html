@@ -64,18 +64,47 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة درجة حرارة البصيلة الرطبة</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="t">درجة الحرارة (°م)</label>
+    <input id="t" type="number" step="any" inputmode="decimal">
+    <label for="h">الرطوبة النسبية %</label>
+    <input id="h" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن درجة حرارة البصيلة الرطبة</h2>
-    <p>درجة حرارة البصيلة الرطبة من قسم «العلوم والهندسة»: تقدير بمعادلة Stull. أدخل القيم التالية: درجة الحرارة (°م)، الرطوبة النسبية %. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تقدّر درجة حرارة البصيلة الرطبة من درجة الحرارة والرطوبة النسبية، بمعادلة ستول. هذا الرقم أدق من الحرارة وحدها في وصف أثر الحر على الجسم.</p>
+    <p>تستخدمها في أيام الحر الشديد لمعرفة هل الطقس خطر فعلاً، أو لمقارنة يومين بنفس الحرارة ورطوبة مختلفة، أو لمتابعة ظروف عمل في مكان حار.</p>
+    <h2>طريقة الحساب</h2>
+    <p>تُحسب من معادلة ستول التي تجمع الحرارة والرطوبة في صيغة واحدة. النتيجة دائماً أقل من الحرارة الجافة أو مساوية لها، وتقترب منها عند رطوبة 100%.</p>
+    <h2>مثال محسوب</h2>
+    <p>حرارة 35 درجة ورطوبة 40%: البصيلة الرطبة حوالي 24.5 درجة. نفس الحرارة مع رطوبة 80% تعطي أكثر من 32 درجة، وهذا الفرق هو ما يجعل يوم الرطوبة العالية أخطر رغم تساوي الحرارة.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>لماذا تهمني البصيلة الرطبة؟</strong> لأنها تعكس قدرة الجسم على التبريد بالعرق. عندما تقترب من حرارة الجسم يصبح التبريد صعباً والخطر على الصحة كبير.</p>
+    <p><strong>هل هي نفسها حرارة الإحساس؟</strong> لا. حرارة الإحساس تأخذ الرياح والشمس في الحساب، والبصيبة الرطبة تعتمد على التبخر. المعادلة هنا تقدير تقريبي.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في العلوم والهندسة</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="ohm.html">قانون أوم</a></li><li><a href="area-shapes.html">مساحة الأشكال</a></li><li><a href="pythagoras.html">نظرية فيثاغورس</a></li><li><a href="power-weight.html">نسبة القدرة إلى الوزن</a></li><li><a href="wavelength.html">الطول الموجي والتردد</a></li><li><a href="reynolds.html">رقم رينولدز</a></li><li><a href="dilution.html">التخفيف C₁V₁ = C₂V₂</a></li><li><a href="molarity.html">التركيز المولي</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='wet-bulb'));</script>
+<script>
+var TOOL={inputs:["t","h"],run:v=>{if(!ok(v.t,v.h))return '';const T=+v.t,R=+v.h;return fmt(T*Math.atan(.151977*Math.sqrt(R+8.313659))+Math.atan(T+R)-Math.atan(R-1.676331)+.00391838*R**1.5*Math.atan(.023101*R)-4.686035,1)+' °م';}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

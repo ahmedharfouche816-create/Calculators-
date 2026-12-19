@@ -64,18 +64,47 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة نسبة القدرة إلى الوزن</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="p">القدرة (كيلوواط)</label>
+    <input id="p" type="number" step="any" inputmode="decimal">
+    <label for="w">الوزن (كجم)</label>
+    <input id="w" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن نسبة القدرة إلى الوزن</h2>
-    <p>نسبة القدرة إلى الوزن من قسم «العلوم والهندسة»: كيلوواط/كجم وحصان/طن. أدخل القيم التالية: القدرة (كيلوواط)، الوزن (كجم). تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب نسبة القدرة إلى الوزن بالكيلوواط لكل كيلوغرام، وبالحصان لكل طن.</p>
+    <p>تستخدمها لمقارنة أداء سيارات أو دراجات أو معدات، لأنها تعبّر عن التسارع أفضل من القدرة وحدها، أو لتقييم أثر تخفيف الوزن على الأداء.</p>
+    <h2>طريقة الحساب</h2>
+    <p>النسبة = القدرة بالكيلوواط ÷ الوزن بالكيلوغرام. وبالحصان لكل طن = القدرة بالكيلوواط × 1.34102 ÷ (الوزن ÷ 1,000).</p>
+    <h2>مثال محسوب</h2>
+    <p>قدرة 110 كيلوواط ووزن 1,500 كجم: النسبة 0.0733 كيلوواط لكل كيلوغرام، أي 98.3 حصان لكل طن. ولو خففت الوزن إلى 1,300 كجم بنفس القدرة ترتفع النسبة إلى 113 حصاناً للطن.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>ما النسبة الجيدة في سيارة عادية؟</strong> حوالي 100 حصان لكل طن يعطي أداءً مقبولاً. فوق 150 حصاناً للطن تصبح السيارة سريعة، وفوق 250 رياضية.</p>
+    <p><strong>هل الوزن يشمل الحمولة؟</strong> الأدق استخدام الوزن الفعلي مع الحمولة والسائق، لأن هذا ما يحدد التسارع الحقيقي.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في العلوم والهندسة</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="ohm.html">قانون أوم</a></li><li><a href="area-shapes.html">مساحة الأشكال</a></li><li><a href="pythagoras.html">نظرية فيثاغورس</a></li><li><a href="wet-bulb.html">درجة حرارة البصيلة الرطبة</a></li><li><a href="wavelength.html">الطول الموجي والتردد</a></li><li><a href="reynolds.html">رقم رينولدز</a></li><li><a href="dilution.html">التخفيف C₁V₁ = C₂V₂</a></li><li><a href="molarity.html">التركيز المولي</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='power-weight'));</script>
+<script>
+var TOOL={inputs:["p","w"],run:v=>ok(v.p,v.w)&&+v.w?`${fmt(v.p/v.w,4)} كيلوواط/كجم\n${fmt(v.p*1.34102/(v.w/1000),1)} حصان/طن`:''};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

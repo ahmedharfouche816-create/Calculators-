@@ -64,18 +64,45 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة سنة الميلاد من العمر</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="a">العمر</label>
+    <input id="a" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن سنة الميلاد من العمر</h2>
-    <p>سنة الميلاد من العمر من قسم «أدوات الحياة اليومية»: سنة الولادة التقريبية. أدخل القيم التالية: العمر. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تعطي سنة الميلاد التقريبية من العمر، مع احتمال السنة السابقة إن لم يكن عيد الميلاد قد جاء بعد.</p>
+    <p>تستخدمها عند تعبئة نموذج يطلب سنة الميلاد وأنت تعرف العمر فقط، أو لمعرفة سنة ميلاد شخص من عمره المذكور في حديث.</p>
+    <h2>طريقة الحساب</h2>
+    <p>سنة الميلاد ≈ السنة الحالية − العمر، ثم تُذكر السنة السابقة أيضاً لأن من لم يأت عيد ميلاده هذا العام يكون قد وُلد في السنة الأسبق.</p>
+    <h2>مثال محسوب</h2>
+    <p>عمر 30 سنة في 2026: سنة الميلاد 1996، أو 1995 إن كان عيد الميلاد لم يأت بعد. لذلك الحاسبة تعرض الرقمين ولا تجزم بواحد.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>لماذا رقمان؟</strong> لأن العمر المذكور عادة لا يحدد الشهر. من عمره 30 قد يكون أتم الثلاثين أو سيتمها هذا العام.</p>
+    <p><strong>هل أحتاج تاريخاً دقيقاً؟</strong> نعم لأي غرض رسمي. هذه الحاسبة تقريبية، والأوراق الرسمية تحتاج التاريخ الكامل.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في أدوات الحياة اليومية</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="elapsed.html">عدّاد الأشهر والأسابيع</a></li><li><a href="download-time.html">وقت التنزيل</a></li><li><a href="unit-price.html">مقارنة سعر الوحدة</a></li><li><a href="double-discount.html">خصمان متتاليان</a></li><li><a href="one-rep-max.html">أقصى وزن لتكرار واحد (1RM)</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='birth-year'));</script>
+<script>
+var TOOL={inputs:["a"],run:v=>{if(!ok(v.a))return '';const y=new Date().getFullYear()-Math.trunc(v.a);return `غالباً ${y} أو ${y-1}`;}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

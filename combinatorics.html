@@ -64,18 +64,48 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة التباديل والتوافيق</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="n">n</label>
+    <input id="n" type="number" step="any" inputmode="decimal">
+    <label for="r">r</label>
+    <input id="r" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن التباديل والتوافيق</h2>
-    <p>التباديل والتوافيق من قسم «حاسبات الرياضيات»: n! وP(n,r) وC(n,r). أدخل القيم التالية: n، r. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب مضروب العدد n!، والتباديل P(n,r) أي عدد طرق الترتيب، والتوافيق C(n,r) أي عدد طرق الاختيار دون ترتيب.</p>
+    <p>تستخدمها في حساب الاحتمالات، وفي مسائل الاختيار والترتيب، وفي تقدير عدد الاحتمالات الممكنة لكلمة سر أو ترتيب جلوس أو تشكيل فريق.</p>
+    <h2>طريقة الحساب</h2>
+    <p>المضروب n! = حاصل ضرب كل الأعداد من 1 إلى n. التباديل = n! ÷ (n−r)!، والتوافيق = n! ÷ (r! × (n−r)!). الفرق أن التباديل تهتم بالترتيب والتوافيق لا.</p>
+    <h2>مثال محسوب</h2>
+    <p>بـ n = 5 وr = 2: المضروب 120، والتباديل 20، والتوافيق 10. أي أن اختيار شخصين من خمسة له 10 طرق، أما ترتيبهما في منصبين فله 20 طريقة.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>متى أستخدم التباديل ومتى التوافيق؟</strong> إن كان الترتيب مهماً، كما في كلمة سر أو ترتيب متسابقين، فتباديل. وإن كان الاختيار فقط، كما في لجنة أو مجموعة أرقام، فتوافيق.</p>
+    <p><strong>لماذا تُرفض الأعداد الكبيرة؟</strong> لأن الناتج يصبح رقماً هائلاً لا يفيد. الحاسبة تقبل n حتى 200.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في حاسبات الرياضيات</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="calculator.html">الآلة الحاسبة العادية</a></li><li><a href="percent.html">حاسبة النسبة المئوية</a></li><li><a href="stats.html">الإحصاء (المتوسط والوسيط)</a></li><li><a href="gcd-lcm.html">القاسم المشترك والمضاعف</a></li><li><a href="base-convert.html">تحويل الأنظمة العددية</a></li><li><a href="prime.html">الأعداد الأولية والعوامل</a></li><li><a href="quadratic.html">حل المعادلة التربيعية</a></li><li><a href="basic-calc.html">حاسبة بالكتابة (تعبير حسابي)</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='combinatorics'));</script>
+<script>
+var TOOL={inputs:["n","r"],run:v=>{const n=Math.trunc(+v.n),r=Math.trunc(+v.r);if(v.n===''||v.r==='')return '';if(n<0||r<0||r>n||n>200)throw new Error('تأكد أن 0 ≤ r ≤ n ≤ 200');const f=k=>{let x=1n;for(let i=2n;i<=BigInt(k);i++)x*=i;return x;};
+      return `n! = ${f(n)}\nالتباديل P = ${f(n)/f(n-r)}\nالتوافيق C = ${f(n)/(f(r)*f(n-r))}`;}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

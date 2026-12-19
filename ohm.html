@@ -64,18 +64,50 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة قانون أوم</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="v">الجهد V (فولت)</label>
+    <input id="v" type="number" step="any" inputmode="decimal">
+    <label for="i">التيار I (أمبير)</label>
+    <input id="i" type="number" step="any" inputmode="decimal">
+    <label for="r">المقاومة R (أوم)</label>
+    <input id="r" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن قانون أوم</h2>
-    <p>قانون أوم من قسم «العلوم والهندسة»: اترك حقلاً واحداً فارغاً ليُحسب (V = I × R). أدخل القيم التالية: الجهد V (فولت)، التيار I (أمبير)، المقاومة R (أوم). تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب العلاقة بين الجهد والتيار والمقاومة: تترك حقلاً واحداً فارغاً فتحسبه الحاسبة، وتعرض معه القدرة بالواط.</p>
+    <p>تستخدمها في الإلكترونيات والتمديدات الكهربائية، أو عند اختيار مقاومة لدائرة، أو للتحقق من قيمة قرأتها في مخطط.</p>
+    <h2>طريقة الحساب</h2>
+    <p>قانون أوم: الجهد = التيار × المقاومة. فإن تركت الجهد فارغاً يُحسب بضرب التيار في المقاومة، وإن تركت التيار يُقسم الجهد على المقاومة، وإن تركت المقاومة يُقسم الجهد على التيار. والقدرة = الجهد × التيار.</p>
+    <h2>مثال محسوب</h2>
+    <p>تيار 2 أمبير ومقاومة 10 أوم: الجهد 20 فولت، والقدرة 40 واط. ولو كان الجهد 20 فولت والمقاومة 10 أوم فسيكون التيار 2 أمبير، أي نفس الحالة من زاوية أخرى.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>ماذا لو تركت أكثر من حقل فارغاً؟</strong> الحاسبة تنبهك. القانون يحتاج قيمتين معروفتين لاستنتاج الثالثة.</p>
+    <p><strong>هل ينطبق على كل المكونات؟</strong> ينطبق على المقاومات والأجزاء الأومية. الملفات والمكثفات والصمامات الثنائية سلوكها مختلف في التيار المتردد.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في العلوم والهندسة</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="area-shapes.html">مساحة الأشكال</a></li><li><a href="pythagoras.html">نظرية فيثاغورس</a></li><li><a href="wet-bulb.html">درجة حرارة البصيلة الرطبة</a></li><li><a href="power-weight.html">نسبة القدرة إلى الوزن</a></li><li><a href="wavelength.html">الطول الموجي والتردد</a></li><li><a href="reynolds.html">رقم رينولدز</a></li><li><a href="dilution.html">التخفيف C₁V₁ = C₂V₂</a></li><li><a href="molarity.html">التركيز المولي</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='ohm'));</script>
+<script>
+var TOOL={inputs:["v","i","r"],run:v=>{const e=['v','i','r'].filter(k=>v[k]==='');if(e.length!==1)return 'اترك حقلاً واحداً فارغاً';const V=+v.v,I=+v.i,R=+v.r;
+      const o=e[0]==='v'?{V:I*R,I,R}:e[0]==='i'?{V,I:V/R,R}:{V,I,R:V/I};return `V = ${fmt(o.V,4)} فولت\nI = ${fmt(o.I,4)} أمبير\nR = ${fmt(o.R,4)} أوم\nالقدرة P = ${fmt(o.V*o.I,4)} واط`;}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

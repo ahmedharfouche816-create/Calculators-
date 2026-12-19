@@ -64,18 +64,46 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة بالكتابة: احسب تعبيراً حسابياً</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="e">العملية الحسابية</label>
+    <input id="e" type="text">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن حاسبة بالكتابة (تعبير حسابي)</h2>
-    <p>حاسبة بالكتابة (تعبير حسابي) من قسم «حاسبات الرياضيات»: اكتب عملية مثل (12+3)*4 أو 2^10. أدخل القيم التالية: العملية الحسابية. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب أي تعبير حسابي تكتبه كما تكتبه في ورقة، مثل (12+3)*4 أو 2^10، وتحترم ترتيب العمليات والأقواس.</p>
+    <p>تستخدمها عندما تكون العملية طويلة أو متعددة الخطوات، حيث تكتبها مرة واحدة بدل الضغط على أزرار الآلة الحاسبة خطوة بخطوة.</p>
+    <h2>طريقة الحساب</h2>
+    <p>الضرب والقسمة قبل الجمع والطرح، وما بين الأقواس أولاً، والأس ^ قبل الضرب. الحاسبة تحسب التعبير كاملاً ثم تعرض الناتج بأقصى دقة معقولة.</p>
+    <h2>مثال محسوب</h2>
+    <p>(12+3)*4 = 60، لأن الأقواس تُحسب أولاً 15 ثم تضرب في 4. و2^10 = 1,024. ولو كتبت 12+3*4 بدون أقواس يكون الناتج 24 لا 60.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>لماذا نتيجتي مختلفة عن الآلة العادية؟</strong> غالباً بسبب ترتيب العمليات أو الأقواس. تأكد من كتابة الأقواس حول ما تريد حسابه أولاً.</p>
+    <p><strong>هل يمكن استخدام ÷ و× العربية؟</strong> نعم، الحاسبة تقبل × و÷ وتحوّلهما تلقائياً، وكذلك الأرقام العربية.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في حاسبات الرياضيات</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="calculator.html">الآلة الحاسبة العادية</a></li><li><a href="percent.html">حاسبة النسبة المئوية</a></li><li><a href="stats.html">الإحصاء (المتوسط والوسيط)</a></li><li><a href="gcd-lcm.html">القاسم المشترك والمضاعف</a></li><li><a href="base-convert.html">تحويل الأنظمة العددية</a></li><li><a href="prime.html">الأعداد الأولية والعوامل</a></li><li><a href="quadratic.html">حل المعادلة التربيعية</a></li><li><a href="percent-change.html">نسبة التغيّر</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='basic-calc'));</script>
+<script>
+var TOOL={inputs:["e"],run:v=>{let e=v.e.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/×/g,'*').replace(/÷/g,'/').replace(/\^/g,'**').trim();if(!e)return '';
+      if(!/^[\d+\-*/().\s]+$/.test(e))throw new Error('استخدم الأرقام والعمليات + - × ÷ ^ والأقواس فقط');const r=Function('"use strict";return ('+e+')')();if(!isFinite(r))throw new Error('نتيجة غير صالحة');return String(+r.toPrecision(14));}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

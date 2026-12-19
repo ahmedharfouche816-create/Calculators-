@@ -64,18 +64,47 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة وتيرة الجري والسرعة</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="d">المسافة (كم)</label>
+    <input id="d" type="number" step="any" inputmode="decimal">
+    <label for="t">الزمن (دقائق)</label>
+    <input id="t" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن وتيرة الجري</h2>
-    <p>وتيرة الجري من قسم «حاسبات الصحة»: السرعة والوتيرة من المسافة والزمن. أدخل القيم التالية: المسافة (كم)، الزمن (دقائق). تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب وتيرتك بالدقائق لكل كيلومتر وسرعتك بالكيلومتر في الساعة من المسافة والزمن. الوتيرة هي الرقم الذي يستخدمه العداؤون في التدريب والسباقات.</p>
+    <p>تستخدمها لمتابعة تقدمك في الجري، أو لتخطيط زمن سباق من وتيرة مستهدفة، أو لمعرفة هل سرعتك في المشي مناسبة لهدفك.</p>
+    <h2>طريقة الحساب</h2>
+    <p>الوتيرة = الزمن بالدقائق ÷ المسافة بالكيلومتر، والسرعة = المسافة ÷ (الزمن ÷ 60). الوتيرة 6:00 تعني دقيقة واحدة لكل 100 متر تقريباً.</p>
+    <h2>مثال محسوب</h2>
+    <p>5 كم في 30 دقيقة: الوتيرة 6:00 دقيقة لكل كيلومتر، والسرعة 10 كم/ساعة. لو أردت إنهاء 10 كم في 55 دقيقة فأنت تحتاج وتيرة 5:30، أي أسرع بنصف دقيقة لكل كيلومتر.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>لماذا أستخدم الوتيرة بدل السرعة؟</strong> لأن الوتيرة تعطي رقماً مباشراً لكل كيلومتر يسهل تتبعه أثناء الجري، وهي لغة التدريب والسباقات.</p>
+    <p><strong>هل تحسب المشي أيضاً؟</strong> نعم، أي مسافة وزمن. مشي 3 كم في 36 دقيقة يعطي وتيرة 12:00.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في حاسبات الصحة</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="bmi.html">مؤشر كتلة الجسم</a></li><li><a href="bmr.html">معدل الحرق (السعرات)</a></li><li><a href="water.html">احتياج الماء اليومي</a></li><li><a href="healthy-weight.html">الوزن الصحي المناسب</a></li><li><a href="due-date.html">موعد الولادة المتوقع</a></li><li><a href="heart-rate.html">معدل نبض القلب</a></li><li><a href="sleep.html">حاسبة النوم</a></li><li><a href="calorie-deficit.html">عجز السعرات لتغيّر الوزن</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='pace'));</script>
+<script>
+var TOOL={inputs:["d","t"],run:v=>{const d=+v.d,t=+v.t;if(!d||!t)return '';const p=t/d,mm=Math.floor(p),ss=Math.round((p-mm)*60);return `الوتيرة: ${mm}:${String(ss%60).padStart(2,'0')} دقيقة/كم\nالسرعة: ${fmt(d/(t/60))} كم/ساعة`;}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

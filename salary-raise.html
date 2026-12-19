@@ -64,18 +64,47 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة زيادة الراتب</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="s">الراتب الحالي</label>
+    <input id="s" type="number" step="any" inputmode="decimal">
+    <label for="p">نسبة الزيادة %</label>
+    <input id="p" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن زيادة الراتب</h2>
-    <p>زيادة الراتب من قسم «الحاسبات المالية»: الراتب الجديد بعد نسبة زيادة. أدخل القيم التالية: الراتب الحالي، نسبة الزيادة %. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب الراتب الجديد بعد نسبة زيادة معينة، ومقدار الزيادة بالعملة، وقيمتها السنوية. تدخل الراتب الحالي ونسبة الزيادة.</p>
+    <p>تستخدمها عند التفاوض على زيادة، أو عند معرفة قيمة عرض عمل جديد بنسبة مئوية، أو لتقدير أثر زيادة سنوية على ميزانيتك الشهرية.</p>
+    <h2>طريقة الحساب</h2>
+    <p>الراتب الجديد = الراتب الحالي × (1 + النسبة ÷ 100). مقدار الزيادة = الراتب الحالي × النسبة ÷ 100. الزيادة السنوية = مقدار الزيادة × 12.</p>
+    <h2>مثال محسوب</h2>
+    <p>راتب 8,000 وزيادة 15%: الراتب الجديد 9,200، والزيادة 1,200 شهرياً، أي 14,400 في السنة. لو كانت الزيادة 10% فقط يصبح الراتب 8,800.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>هل النسبة تخصم منها الضريبة؟</strong> الرقم إجمالي. صافي ما سيصل إليك يختلف بحسب الخصومات والتأمينات في بلدك.</p>
+    <p><strong>الزيادة 15% تعني راتبي زاد 15% بالقوة الشرائية؟</strong> لا بالضرورة. قارنها بمعدل التضخم: إن كان التضخم أعلى من نسبة الزيادة، فقوتك الشرائية انخفضت فعلياً.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في الحاسبات المالية</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="discount.html">حاسبة الخصم</a></li><li><a href="loan.html">حاسبة القرض</a></li><li><a href="bill-split.html">تقسيم الفاتورة</a></li><li><a href="vat.html">حاسبة الضريبة (القيمة المضافة)</a></li><li><a href="zakat.html">حاسبة زكاة المال</a></li><li><a href="margin.html">حاسبة هامش الربح</a></li><li><a href="compound.html">الفائدة المركبة والادخار</a></li><li><a href="savings-goal.html">هدف الادخار</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='salary-raise'));</script>
+<script>
+var TOOL={inputs:["s","p"],run:v=>ok(v.s,v.p)?`الراتب الجديد: ${fmt(v.s*(1+v.p/100))}\nالزيادة: ${fmt(v.s*v.p/100)}\nالزيادة السنوية: ${fmt(v.s*v.p/100*12)}`:''};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

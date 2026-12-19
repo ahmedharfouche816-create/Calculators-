@@ -64,18 +64,51 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة مقارنة سعر الوحدة</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="p">سعر العبوة 1</label>
+    <input id="p" type="number" step="any" inputmode="decimal">
+    <label for="q">كمية العبوة 1</label>
+    <input id="q" type="number" step="any" inputmode="decimal">
+    <label for="r">سعر العبوة 2</label>
+    <input id="r" type="number" step="any" inputmode="decimal">
+    <label for="t">كمية العبوة 2</label>
+    <input id="t" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن مقارنة سعر الوحدة</h2>
-    <p>مقارنة سعر الوحدة من قسم «أدوات الحياة اليومية»: أي العبوتين أوفر؟. أدخل القيم التالية: سعر العبوة 1، كمية العبوة 1، سعر العبوة 2، كمية العبوة 2. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تقارن سعر الوحدة بين عبوتين مختلفتي الحجم أو السعر، وتخبرك أي العبوتين أوفر وبنسبة كم.</p>
+    <p>تستخدمها في السوبر ماركت بين حجمين من نفس المنتج، أو بين ماركتين، لأن سعر العبوة الأكبر ليس دائماً أوفر للوحدة.</p>
+    <h2>طريقة الحساب</h2>
+    <p>سعر الوحدة = سعر العبوة ÷ كميتها، ويُقارن الرقمان مباشرة. النسبة الأوفر تُحسب بالفرق بين سعري الوحدة مقسوماً على الأكبر.</p>
+    <h2>مثال محسوب</h2>
+    <p>عبوة بسعر 25 لكمية 1، وأخرى بسعر 60 لكمية 2.5: سعر الوحدة 25 مقابل 24، فالثانية أوفر بنسبة 4%. ولو كانت الثانية بـ 70 لكان سعر وحدتها 28، أي أغلى من الأولى.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>هل الكميات بنفس الوحدة؟</strong> نعم، أدخل الكميتين بنفس الوحدة، غراماً أو لتراً أو عدداً، وإلا كانت المقارنة بلا معنى.</p>
+    <p><strong>هل يشمل هذا العروض الترويجية؟</strong> قارن سعر الوحدة بعد الخصم، فالرقم النهائي هو ما يهم.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في أدوات الحياة اليومية</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="birth-year.html">سنة الميلاد من العمر</a></li><li><a href="elapsed.html">عدّاد الأشهر والأسابيع</a></li><li><a href="download-time.html">وقت التنزيل</a></li><li><a href="double-discount.html">خصمان متتاليان</a></li><li><a href="one-rep-max.html">أقصى وزن لتكرار واحد (1RM)</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='unit-price'));</script>
+<script>
+var TOOL={inputs:["p","q","r","t"],run:v=>{if(!ok(v.p,v.q,v.r,v.t)||!+v.q||!+v.t)return '';const a=v.p/v.q,b=v.r/v.t;return `سعر الوحدة 1: ${fmt(a,4)}\nسعر الوحدة 2: ${fmt(b,4)}\n`+(a===b?'متساويتان':`الأوفر: العبوة ${a<b?1:2} (أرخص بنسبة ${fmt(Math.abs(a-b)/Math.max(a,b)*100)}%)`);}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

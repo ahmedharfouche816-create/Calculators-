@@ -64,18 +64,49 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة النسبة والتناسب</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="a">أ</label>
+    <input id="a" type="number" step="any" inputmode="decimal">
+    <label for="b">ب</label>
+    <input id="b" type="number" step="any" inputmode="decimal">
+    <label for="c">ج</label>
+    <input id="c" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن النسبة والتناسب</h2>
-    <p>النسبة والتناسب من قسم «حاسبات الرياضيات»: إذا كان أ يقابل ب، فكم يقابل ج؟. أدخل القيم التالية: أ، ب، ج. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحل التناسب: إذا كان أ يقابل ب، فكم يقابل ج؟ وهي من أكثر العمليات استخداماً في الحياة اليومية.</p>
+    <p>تستخدمها في الطبخ وتكبير الوصفات، وفي الأسعار بالكمية، وفي المقاسات والخرائط، وفي أي حالة تريد فيها الحفاظ على نفس النسبة.</p>
+    <h2>طريقة الحساب</h2>
+    <p>القيمة المطلوبة = ب × ج ÷ أ. الفكرة أن نسبة أ إلى ب تساوي نسبة ج إلى المطلوب، فنضرب الطرفين المتقابلين ونقسم على الثالث.</p>
+    <h2>مثال محسوب</h2>
+    <p>إذا كانت 3 وحدات تكفي 12 شخصاً، فكم تكفي 7 وحدات؟ الناتج 12 × 7 ÷ 3 = 28 شخصاً. ولو كانت الوصفة لـ 4 أشخاص وتريدها لـ 10، فكل مكوّن يُضرب في 2.5.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>ما الفرق بين التناسب الطردي والعكسي؟</strong> الطردي يزيد بزيادة الآخر، كما في الكمية والسعر. العكسي ينقص بزيادته، كما في عدد العمال والزمن، وله حساب مختلف.</p>
+    <p><strong>هل يمكن استخدامها للنسبة المئوية؟</strong> نعم، النسبة المئوية حالة خاصة من التناسب حيث ب = 100.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في حاسبات الرياضيات</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="calculator.html">الآلة الحاسبة العادية</a></li><li><a href="percent.html">حاسبة النسبة المئوية</a></li><li><a href="stats.html">الإحصاء (المتوسط والوسيط)</a></li><li><a href="gcd-lcm.html">القاسم المشترك والمضاعف</a></li><li><a href="base-convert.html">تحويل الأنظمة العددية</a></li><li><a href="prime.html">الأعداد الأولية والعوامل</a></li><li><a href="quadratic.html">حل المعادلة التربيعية</a></li><li><a href="basic-calc.html">حاسبة بالكتابة (تعبير حسابي)</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='proportion'));</script>
+<script>
+var TOOL={inputs:["a","b","c"],run:v=>{const a=+v.a;if(!a||v.b===''||v.c==='')return '';return `الناتج: ${fmt(+v.b*+v.c/a,6)}`;}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

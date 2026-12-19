@@ -64,18 +64,46 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة معدل نبض القلب ومناطق التمرين</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="a">العمر</label>
+    <input id="a" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن معدل نبض القلب</h2>
-    <p>معدل نبض القلب من قسم «حاسبات الصحة»: أقصى نبض ومناطق التمرين. أدخل القيم التالية: العمر. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب أقصى معدل نبض تقديري لعمرك، ثم مناطق النبض الخمس التي تحدد شدة التمرين، من الخفيف إلى الشديد.</p>
+    <p>تستخدمها لتضبط شدة التمرين بدل التقدير بالشعور، سواء كنت تبدأ الجري أو تريد حرق دهون في نطاق محدد أو تتجنب إجهاداً زائداً.</p>
+    <h2>طريقة الحساب</h2>
+    <p>أقصى نبض تقديري = 220 − العمر. ثم تُحسب المناطق كنسب منه: خفيف 50 إلى 60%، متوسط 60 إلى 70%، هوائي 70 إلى 80%، شديد 80 إلى 90%.</p>
+    <h2>مثال محسوب</h2>
+    <p>لعمر 30 سنة: أقصى نبض تقديري 190. المنطقة الخفيفة 95 إلى 114، والمتوسطة 114 إلى 133، والهوائية 133 إلى 152، والشديدة 152 إلى 171 نبضة في الدقيقة.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>هل معادلة 220 ناقص العمر دقيقة؟</strong> هي تقدير شائع وقد يخطئ بعشر نبضات أو أكثر عند بعض الناس. للدقة استخدم اختبار جهد أو ساعة رياضية تقيس نبضك الفعلي.</p>
+    <p><strong>أي منطقة أختار لحرق الدهون؟</strong> النطاق المتوسط إلى الهوائي هو الأنسب لمعظم الناس للتحمل وحرق الدهون، والشديد للتحمل والقوة ولا يُستمر فيه طويلاً.</p>
+    <p><strong>هل آخذ أدوية تؤثر على النبض؟</strong> نعم بعض أدوية الضغط والقلب تخفض النبض، فلا تعتمد على الأرقام وحدها واستشر طبيبك.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في حاسبات الصحة</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="bmi.html">مؤشر كتلة الجسم</a></li><li><a href="bmr.html">معدل الحرق (السعرات)</a></li><li><a href="water.html">احتياج الماء اليومي</a></li><li><a href="healthy-weight.html">الوزن الصحي المناسب</a></li><li><a href="due-date.html">موعد الولادة المتوقع</a></li><li><a href="sleep.html">حاسبة النوم</a></li><li><a href="pace.html">وتيرة الجري</a></li><li><a href="calorie-deficit.html">عجز السعرات لتغيّر الوزن</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='heart-rate'));</script>
+<script>
+var TOOL={inputs:["a"],run:v=>{const a=+v.a;if(!a)return '';const m=220-a,z=(x,y)=>`${Math.round(m*x)}–${Math.round(m*y)}`;return `أقصى نبض تقديري: ${m}\nخفيف: ${z(.5,.6)}\nمتوسط: ${z(.6,.7)}\nهوائي: ${z(.7,.8)}\nشديد: ${z(.8,.9)}`;}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

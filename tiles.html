@@ -64,18 +64,53 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة عدد البلاط للأرضية</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="l">طول الغرفة (م)</label>
+    <input id="l" type="number" step="any" inputmode="decimal">
+    <label for="w">عرض الغرفة (م)</label>
+    <input id="w" type="number" step="any" inputmode="decimal">
+    <label for="a">طول البلاطة (سم)</label>
+    <input id="a" type="number" step="any" inputmode="decimal" value="60">
+    <label for="b">عرض البلاطة (سم)</label>
+    <input id="b" type="number" step="any" inputmode="decimal" value="60">
+    <label for="x">نسبة الهدر %</label>
+    <input id="x" type="number" step="any" inputmode="decimal" value="10">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن عدد البلاط</h2>
-    <p>عدد البلاط من قسم «المنزل والبناء»: عدد البلاطات لمساحة معينة مع نسبة الهدر. أدخل القيم التالية: طول الغرفة (م)، عرض الغرفة (م)، طول البلاطة (سم)، عرض البلاطة (سم)، نسبة الهدر %. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب عدد البلاطات اللازمة لتغطية مساحة، مع نسبة هدر تختارها، من أبعاد الغرفة وأبعاد البلاطة.</p>
+    <p>تستخدمها قبل شراء البلاط، لأن الشراء بالعدد يحتاج هامشاً للقطع والكسر، ولأن حساب المساحة وحدها لا يخبرك بعدد القطع.</p>
+    <h2>طريقة الحساب</h2>
+    <p>مساحة الأرضية = الطول × العرض. مساحة البلاطة = (طولها × عرضها) ÷ 10,000 لتحويل السنتيمتر إلى متر مربع. ثم العدد = مساحة الأرضية ÷ مساحة البلاطة × (1 + نسبة الهدر ÷ 100)، ويُقرّب للأعلى.</p>
+    <h2>مثال محسوب</h2>
+    <p>غرفة 4 × 3.5 متر، بلاطة 60 × 60 سم، وهدر 10%: المساحة 14 متراً مربعاً، ومساحة البلاطة 0.36، فتحتاج 42.8 بلاطة، أي 43 بلاطة بعد التقريب. الهدر مهم لأن قطع الأطراف تستهلك بلاطات كاملة.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>لماذا أحتاج نسبة هدر؟</strong> لأن البلاط عند الأطراف يُقطع ويُكسر بعضه، وفي التركيب المائل يزيد الهدر. من 5% للمساحات المربعة إلى 15% للتركيب المائل أو الغرف كثيرة الزوايا.</p>
+    <p><strong>هل أحتاج بلاطات احتياطية؟</strong> نعم، احتفظ بعلبة أو بلاطتين للتصليحات المستقبلية، فقد تتوقف نفس الدرجة عن الإنتاج.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في المنزل والبناء</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="paint.html">كمية الدهان</a></li><li><a href="concrete.html">حجم الخرسانة</a></li><li><a href="device-power.html">تكلفة تشغيل جهاز كهربائي</a></li><li><a href="gravel.html">الحصى والرمل والتربة</a></li><li><a href="stairs.html">حاسبة السلالم</a></li><li><a href="roof-pitch.html">ميل السقف</a></li><li><a href="bricks.html">عدد الطوب</a></li><li><a href="flooring.html">الأرضيات</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='tiles'));</script>
+<script>
+var TOOL={inputs:["l","w","a","b","x"],run:v=>{const A=+v.l*+v.w,t=(+v.a*+v.b)/1e4;if(!A||!t)return '';return `المساحة: ${fmt(A)} م²\nعدد البلاطات: ${Math.ceil(A/t*(1+(+v.x||0)/100))}`;}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

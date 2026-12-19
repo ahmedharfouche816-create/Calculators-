@@ -64,18 +64,49 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة وقت التنزيل</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="s">حجم الملف</label>
+    <input id="s" type="number" step="any" inputmode="decimal">
+    <label for="u">الوحدة</label>
+    <select id="u"><option value="1">ميغابايت</option><option value="1024">غيغابايت</option><option value="1048576">تيرابايت</option></select>
+    <label for="v">سرعة الإنترنت (ميغابت/ث)</label>
+    <input id="v" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن وقت التنزيل</h2>
-    <p>وقت التنزيل من قسم «أدوات الحياة اليومية»: كم يستغرق تنزيل ملف. أدخل القيم التالية: حجم الملف، الوحدة، سرعة الإنترنت (ميغابت/ث). تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب المدة اللازمة لتنزيل ملف من حجمه وسرعة اتصالك، مع تحويل الوحدات بين ميغابايت وغيغابايت وتيرابايت.</p>
+    <p>تستخدمها قبل تنزيل ملف كبير، أو لتقدر هل سينتهي التنزيل قبل انتهاء وقت متاح لك، أو لمقارنة سرعتين.</p>
+    <h2>طريقة الحساب</h2>
+    <p>الزمن بالثواني = حجم الملف بالميغابايت × 8 ÷ السرعة بالميغابت في الثانية، لأن السرعة تقاس بالميغابت والحجم بالميغابايت، وبينهما فرق 8 أضعاف.</p>
+    <h2>مثال محسوب</h2>
+    <p>ملف 500 ميغابايت بسرعة 20 ميغابت في الثانية: 500 × 8 ÷ 20 = 200 ثانية، أي 3 دقائق و20 ثانية. ونفس الملف بسرعة 8 ميغابت يحتاج 500 ثانية، أي أكثر من 8 دقائق.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>لماذا يختلف الوقت الفعلي؟</strong> لأن السرعة المعلنة حد أقصى نظري، وتقل بسبب الشبكة والضغط على الخادم. توقع وقتاً أطول قليلاً.</p>
+    <p><strong>ما الفرق بين الميغابايت والميغابت؟</strong> البايت يساوي 8 بت. سرعة الاتصال بالبت، وحجم الملفات بالبايت، وهذا سبب الخلط الشائع.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في أدوات الحياة اليومية</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="birth-year.html">سنة الميلاد من العمر</a></li><li><a href="elapsed.html">عدّاد الأشهر والأسابيع</a></li><li><a href="unit-price.html">مقارنة سعر الوحدة</a></li><li><a href="double-discount.html">خصمان متتاليان</a></li><li><a href="one-rep-max.html">أقصى وزن لتكرار واحد (1RM)</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='download-time'));</script>
+<script>
+var TOOL={inputs:["s","u","v"],run:v=>ok(v.s,v.v)&&+v.v?hm(v.s*v.u*8/v.v):''};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

@@ -64,18 +64,49 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة العائد على الاستثمار ROI</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="c">مبلغ الاستثمار</label>
+    <input id="c" type="number" step="any" inputmode="decimal">
+    <label for="f">القيمة النهائية</label>
+    <input id="f" type="number" step="any" inputmode="decimal">
+    <label for="y">المدة بالسنوات (اختياري)</label>
+    <input id="y" type="number" step="any" inputmode="decimal">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن العائد على الاستثمار</h2>
-    <p>العائد على الاستثمار من قسم «الحاسبات المالية»: نسبة الربح والعائد السنوي. أدخل القيم التالية: مبلغ الاستثمار، القيمة النهائية، المدة بالسنوات (اختياري). تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب الربح بالعملة ونسبة العائد على مبلغ الاستثمار، وإذا أدخلت المدة تحسب أيضاً العائد السنوي المركب الذي يعادل هذه النتيجة.</p>
+    <p>تستخدمها لمقارنة استثمارين بمبالغ أو مدد مختلفة، أو لتقييم نتيجة استثمار سابق، أو قبل الدخول في مشروع لتعرف النسبة التي تحتاجها ليكون مجدياً.</p>
+    <h2>طريقة الحساب</h2>
+    <p>الربح = القيمة النهائية − مبلغ الاستثمار. العائد = الربح ÷ مبلغ الاستثمار × 100. العائد السنوي المركب = (القيمة النهائية ÷ مبلغ الاستثمار) أس (1 ÷ عدد السنوات) − 1، مضروباً في 100.</p>
+    <h2>مثال محسوب</h2>
+    <p>استثمار 50,000 وصل إلى 65,000 بعد 3 سنوات: الربح 15,000، والعائد 30% على المدة كلها، والعائد السنوي المركب 9.14%. لاحظ أن 30% ÷ 3 ليست 10% لأن النمو يتراكم.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>هل العائد 30% جيد؟</strong> يعتمد على المدة والمخاطرة. 30% في 3 سنوات تعني 9.14% سنوياً، وهو رقم معقول لاستثمار متوسط المخاطرة، لكن قارنه بالتضخم وبالبدائل المتاحة لك.</p>
+    <p><strong>هل تشمل التكاليف والعمولات؟</strong> لا. أدخل القيمة النهائية بعد خصم العمولات والضرائب لتحصل على عائد صافٍ.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في الحاسبات المالية</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="discount.html">حاسبة الخصم</a></li><li><a href="loan.html">حاسبة القرض</a></li><li><a href="bill-split.html">تقسيم الفاتورة</a></li><li><a href="vat.html">حاسبة الضريبة (القيمة المضافة)</a></li><li><a href="zakat.html">حاسبة زكاة المال</a></li><li><a href="margin.html">حاسبة هامش الربح</a></li><li><a href="compound.html">الفائدة المركبة والادخار</a></li><li><a href="savings-goal.html">هدف الادخار</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='roi'));</script>
+<script>
+var TOOL={inputs:["c","f","y"],run:v=>{const c=+v.c,f=+v.f;if(!c||v.f==='')return '';return `الربح: ${fmt(f-c)}\nالعائد: ${fmt((f-c)/c*100)}%`+(+v.y>0&&f>0?`\nالعائد السنوي المركب: ${fmt((Math.pow(f/c,1/+v.y)-1)*100)}%`:'');}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

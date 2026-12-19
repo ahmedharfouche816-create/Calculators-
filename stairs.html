@@ -64,18 +64,47 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة السلالم: عدد الدرجات وأبعادها</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="h">الارتفاع الكلي (سم)</label>
+    <input id="h" type="number" step="any" inputmode="decimal">
+    <label for="r">ارتفاع الدرجة المفضّل (سم)</label>
+    <input id="r" type="number" step="any" inputmode="decimal" value="17">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن حاسبة السلالم</h2>
-    <p>حاسبة السلالم من قسم «المنزل والبناء»: عدد الدرجات وعمق الدرجة. أدخل القيم التالية: الارتفاع الكلي (سم)، ارتفاع الدرجة المفضّل (سم). تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب عدد الدرجات وارتفاع الدرجة وعمقها من الارتفاع الكلي بين الطابقين، مع ارتفاع درجة مفضل.</p>
+    <p>تستخدمها عند تصميم سلم داخلي أو التحقق من سلم موجود، لأن الدرجات غير المريحة تجعل الصعود متعباً وخطراً.</p>
+    <h2>طريقة الحساب</h2>
+    <p>عدد الدرجات = الارتفاع الكلي ÷ ارتفاع الدرجة المفضل، ويُقرّب لأقرب عدد صحيح، ثم يُعاد حساب الارتفاع الفعلي بقسمة الارتفاع الكلي على العدد. وعمق الدرجة يُقدّر من قاعدة 2 × الارتفاع + العمق ≈ 63 سم.</p>
+    <h2>مثال محسوب</h2>
+    <p>ارتفاع كلي 280 سم وارتفاع درجة مفضل 17 سم: العدد 16 درجة، والارتفاع الفعلي 17.5 سم، والعمق المناسب 28 سم. لو أردت 15 درجة يصبح الارتفاع 18.7 سم وهو أعلى من المريح.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>ما الارتفاع المريح للدرجة؟</strong> من 17 إلى 18 سم لمعظم السلالم المنزلية، والعمق من 27 إلى 30 سم. القاعدة المستخدمة تحقق ذلك.</p>
+    <p><strong>هل تدخل الدرجة الأخيرة في العدد؟</strong> الحساب يعطي عدد الدرجات بين الطابقين، وأرضية الطابق الأعلى ليست درجة.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في المنزل والبناء</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="paint.html">كمية الدهان</a></li><li><a href="tiles.html">عدد البلاط</a></li><li><a href="concrete.html">حجم الخرسانة</a></li><li><a href="device-power.html">تكلفة تشغيل جهاز كهربائي</a></li><li><a href="gravel.html">الحصى والرمل والتربة</a></li><li><a href="roof-pitch.html">ميل السقف</a></li><li><a href="bricks.html">عدد الطوب</a></li><li><a href="flooring.html">الأرضيات</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='stairs'));</script>
+<script>
+var TOOL={inputs:["h","r"],run:v=>{if(!ok(v.h,v.r)||!+v.r)return '';const n=Math.round(v.h/v.r),r=v.h/n;return `عدد الدرجات: ${n}\nارتفاع الدرجة: ${fmt(r)} سم\nعمق الدرجة: ${fmt(63-2*r)} سم (قاعدة 2×الارتفاع + العمق ≈ 63)`;}};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>

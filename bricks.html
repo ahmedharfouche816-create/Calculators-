@@ -64,18 +64,53 @@ a.back{display:inline-block;text-decoration:none}.about{margin-top:18px}.about h
 </head>
 <body>
 <div class="wrap">
-  <header><h1><a href="index.html" style="color:inherit;text-decoration:none">🧮 صندوق الحاسبات</a></h1></header>
-  <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <h1 class="page-title">حاسبة عدد الطوب للجدار</h1>
+  <div class="panel">
+    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
+    <label for="a">مساحة الجدار (م²)</label>
+    <input id="a" type="number" step="any" inputmode="decimal">
+    <label for="l">طول الطوبة (سم)</label>
+    <input id="l" type="number" step="any" inputmode="decimal" value="20">
+    <label for="h">ارتفاع الطوبة (سم)</label>
+    <input id="h" type="number" step="any" inputmode="decimal" value="10">
+    <label for="j">سماكة الفاصل (سم)</label>
+    <input id="j" type="number" step="any" inputmode="decimal" value="1">
+    <label for="x">نسبة الهدر %</label>
+    <input id="x" type="number" step="any" inputmode="decimal" value="5">
+    <button class="go" onclick="calc()">احسب</button>
+    <div class="out" id="out"></div>
+  </div>
   <section class="about">
-    <h2>عن عدد الطوب</h2>
-    <p>عدد الطوب من قسم «المنزل والبناء»: الطوب اللازم لجدار. أدخل القيم التالية: مساحة الجدار (م²)، طول الطوبة (سم)، ارتفاع الطوبة (سم)، سماكة الفاصل (سم)، نسبة الهدر %. تظهر النتيجة مباشرة تحت الحقول ويمكنك نسخها بضغطة واحدة. الحساب يتم داخل جهازك ولا يتم إرسال أي بيانات إلى أي خادم.</p>
+    <h2>ما تحسبه الحاسبة</h2>
+    <p>تحسب عدد الطوب اللازم لبناء جدار من مساحته وأبعاد الطوبة وسماكة الفاصل ونسبة الهدر.</p>
+    <p>تستخدمها قبل شراء الطوب، لأن الشراء بالمئات أو الآلاف يحتاج تقديراً قريباً يقلل الفاقد ويجنب التوقف في منتصف البناء.</p>
+    <h2>طريقة الحساب</h2>
+    <p>تُحسب مساحة الطوبة مع الفاصل = (طول الطوبة + الفاصل) × (ارتفاع الطوبة + الفاصل) ÷ 10,000. ثم العدد = مساحة الجدار ÷ مساحة الطوبة × (1 + نسبة الهدر ÷ 100)، ويُقرّب للأعلى.</p>
+    <h2>مثال محسوب</h2>
+    <p>جدار 20 متراً مربعاً بطوبة 20 × 10 سم وفاصل 1 سم وهدر 5%: مساحة الطوبة مع الفاصل 0.0231 متر مربع، فتحتاج 866 طوبة، أي 910 بعد الهدر.</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>هل يدخل سمك الجدار في الحساب؟</strong> لا، الحساب لطوبة واحدة بسماكة واحدة. لو كان الجدار مزدوجاً ضاعف الناتج.</p>
+    <p><strong>لماذا نسبة الهدر عالية؟</strong> لأن الطوب يُكسر أثناء النقل والقص عند الأركان والفتحات. من 5 إلى 10% معتاد.</p>
     <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى في المنزل والبناء</h2>
+    <h2>حاسبات أخرى</h2>
     <ul class="rel"><li><a href="paint.html">كمية الدهان</a></li><li><a href="tiles.html">عدد البلاط</a></li><li><a href="concrete.html">حجم الخرسانة</a></li><li><a href="device-power.html">تكلفة تشغيل جهاز كهربائي</a></li><li><a href="gravel.html">الحصى والرمل والتربة</a></li><li><a href="stairs.html">حاسبة السلالم</a></li><li><a href="roof-pitch.html">ميل السقف</a></li><li><a href="flooring.html">الأرضيات</a></li></ul>
   </section>
   <footer><a href="index.html">← كل الحاسبات</a></footer>
 </div>
-<script src="calc.js"></script>
-<script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='bricks'));</script>
+<script>
+var TOOL={inputs:["a","l","h","j","x"],run:v=>ok(v.a,v.l,v.h)?`${Math.ceil(v.a/(((+v.l+ +v.j)*(+v.h+ +v.j))/1e4)*(1+(+v.x||0)/100))} طوبة`:''};
+var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
+var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
+var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
+function calc(){
+  var out=document.getElementById('out'),v={};
+  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
+  try{var r=TOOL.run(v);
+    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
+    else{out.className='out';out.textContent=r;}}
+  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
+}
+</script>
 </body>
 </html>
